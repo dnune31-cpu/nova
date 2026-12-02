@@ -9,14 +9,28 @@ const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const key = c => `room:${c}`;
 const clean = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
 
-// Chess clock: each move has 30 seconds. The room remembers when the current turn began (turnAt); whoever's turn it is when the
-// time runs out loses. It's checked whenever either player's browser asks about the room, so a player who walks away still loses.
-const MOVE_MS = 30000, MOVE_GRACE = 1500; // (the grace covers the trip from the browser to the server)
-function clock(room) {
-  if (room.status !== "playing" || !room.turnAt || Date.now() - room.turnAt <= MOVE_MS + MOVE_GRACE) return false;
-  const turn = room.moves.length % 2 === 0 ? "w" : "b";
-  room.status = "over"; room.result = { type: "time", winner: turn === "w" ? "b" : "w" };
+// Chess clock: each player has 5 minutes for the whole game. Only the clock of the player whose turn it is runs; moving stops it
+// and starts the other one. room.clock holds what each side has left (ms) and room.turnAt when the current turn began. A player
+// whose clock reaches zero loses. It's checked whenever either browser asks about the room, so walking away still loses.
+const GAME_MS = 5 * 60 * 1000, MOVE_GRACE = 1500; // (the grace covers the trip from the browser to the server)
+const turnOf = room => (room.moves.length % 2 === 0 ? "w" : "b");
+const startClock = room => { room.clock = { w: GAME_MS, b: GAME_MS }; room.turnAt = Date.now(); };
+function clocks(room) { // what each side has left right now
+  if (!room.clock) return null;
+  const c = { ...room.clock };
+  if (room.status === "playing" && room.turnAt) { const t = turnOf(room); c[t] = Math.max(0, c[t] - (Date.now() - room.turnAt)); }
+  return c;
+}
+function clock(room) { // ends the game if the player to move has run out; true if it just did
+  if (room.status !== "playing" || !room.clock || !room.turnAt) return false;
+  const t = turnOf(room);
+  if (room.clock[t] - (Date.now() - room.turnAt) > -MOVE_GRACE) return false;
+  room.clock[t] = 0; room.status = "over"; room.result = { type: "time", winner: t === "w" ? "b" : "w" };
   return true;
+}
+function punch(room, color) { // the mover's clock stops (keeping what was left) and the other side's starts
+  if (room.clock && room.turnAt) room.clock[color] = Math.max(0, room.clock[color] - (Date.now() - room.turnAt));
+  room.turnAt = Date.now();
 }
 
 function view(room, email) {
@@ -25,7 +39,7 @@ function view(room, email) {
     code: room.code, color, moves: room.moves, status: room.status, result: room.result || null,
     white: room.white ? room.white.name : null, black: room.black ? room.black.name : null,
     rematch: room.rematch || [], game: room.game || 1, updated: room.updated,
-    left: room.status === "playing" && room.turnAt ? Math.max(0, MOVE_MS - (Date.now() - room.turnAt)) : null, // ms left for this move
+    clock: clocks(room), // ms each side has left; the side to move is the one counting down
   };
 }
 async function save(room) { room.updated = Date.now(); await redis("SET", key(room.code), JSON.stringify(room), "EX", String(TTL)); }
@@ -170,7 +184,7 @@ export default async function handler(req, res) {
       if (!color) {
         if (room.white && room.black) return res.status(409).json({ error: "That room is already full." });
         if (!room.black) room.black = me; else room.white = me;
-        room.status = "playing"; room.turnAt = Date.now();
+        room.status = "playing"; startClock(room);
         await save(room);
       }
       return res.status(200).json({ room: view(room, me.email) });
@@ -184,7 +198,7 @@ export default async function handler(req, res) {
       if (req.body.ply !== room.moves.length) return res.status(409).json({ error: "Out of sync", room: view(room, me.email) });
       const from = String(req.body.from || ""), to = String(req.body.to || ""), promo = String(req.body.promotion || "");
       if (!/^[a-h][1-8]$/.test(from) || !/^[a-h][1-8]$/.test(to) || !/^[qrbn]?$/.test(promo)) return res.status(400).json({ error: "Bad move" });
-      room.moves.push(from + to + promo); room.turnAt = Date.now();
+      punch(room, color); room.moves.push(from + to + promo);
       const end = req.body.end; // the mover's browser reports checkmate or a draw
       if (end && ["checkmate", "draw", "stalemate"].includes(end.type)) {
         room.status = "over";
@@ -201,7 +215,7 @@ export default async function handler(req, res) {
       room.rematch = [...new Set([...(room.rematch || []), color])];
       if (room.rematch.length === 2 && room.white && room.black) { // both said yes: swap colors and start over
         [room.white, room.black] = [room.black, room.white];
-        room.moves = []; room.status = "playing"; room.result = null; room.rematch = []; room.turnAt = Date.now(); room.game = (room.game || 1) + 1;
+        room.moves = []; room.status = "playing"; room.result = null; room.rematch = []; startClock(room); room.game = (room.game || 1) + 1;
       }
       await save(room);
       return res.status(200).json({ room: view(room, me.email) });
