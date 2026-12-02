@@ -693,8 +693,8 @@ form#f{width:calc(100% - 20px)}
 .chsq.sel{box-shadow:inset 0 0 0 100px rgba(143,179,255,.5)}
 /* (admin cheats) the best move, marked so faintly that only someone looking for it sees it: a pin-prick dot in the corner of the
    square to move from (top left) and the square to move to (top right), a shade darker than the square itself */
-.chsq.hintf:before,.chsq.hintt:before{content:"";position:absolute;top:5%;width:6%;height:6%;min-width:3px;min-height:3px;border-radius:50%;background:rgba(0,0,0,.2);pointer-events:none}
-.chsq.hintf:before{left:5%}.chsq.hintt:before{right:5%}
+.chsq.hintf:before,.chsq.hintt:before{content:"";position:absolute;top:4%;width:3.2%;height:3.2%;min-width:2px;min-height:2px;border-radius:50%;background:rgba(0,0,0,.24);pointer-events:none}
+.chsq.hintf:before{left:4%}.chsq.hintt:before{right:4%}
 .lucard.peek:after{content:"👀";position:absolute;right:4px;top:2px;font-size:12px;line-height:1}
 .chsq.check{background:radial-gradient(circle,#ff6b6b 0,#e04848 45%,transparent 75%)}
 .chsq.dot:after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,30,60,.35)}
@@ -5211,11 +5211,29 @@ const novaGraphs = {store: new Map(), n: 0};
     const clockT = setInterval(() => { if (stopped) clearInterval(clockT); else tick(); }, 250);
     // (admin cheats) works out the best move for the position on the board when it's my turn, a moment after the board is drawn
     let hint = null, hintFen = "";
+    // The hint comes from Stockfish, a top chess engine, running in the background of this page (loaded only when cheats are on).
+    // It thinks for about a second and a half per move, which is far beyond any human player. If it can't load, the site's own bot is used instead.
+    let sf = null, sfDead = false, sfWant = null;
+    function engine() {
+      if (sf || sfDead) return sf;
+      try {
+        const src = URL.createObjectURL(new Blob(['importScripts("https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js");'], {type: "text/javascript"}));
+        sf = new Worker(src);
+        sf.onerror = () => { sfDead = true; try { sf.terminate(); } catch {} sf = null; if (sfWant) fallback(sfWant); };
+        sf.onmessage = e => { const m = /^bestmove ([a-h][1-8])([a-h][1-8])/.exec(String(e.data)); if (m && sfWant && !stopped && game.fen() === sfWant) { hint = {from: m[1], to: m[2]}; sfWant = null; paint(); } };
+        sf.postMessage("uci"); sf.postMessage("setoption name Hash value 32"); sf.postMessage("isready");
+      } catch { sfDead = true; sf = null; }
+      return sf;
+    }
+    function fallback(fen) { if (stopped || game.fen() !== fen) return; try { const m = chessBotMove(new Chess(fen), "hard"); if (m) { hint = {from: m.from, to: m.to}; paint(); } } catch {} }
     function wantHint() {
       if (!me || !me.cheats || !room || room.status !== "playing" || game.turn() !== color) return;
       const fen = game.fen(); if (fen === hintFen) return;
       hintFen = fen; hint = null;
-      setTimeout(() => { if (stopped || game.fen() !== fen) return; try { const m = chessBotMove(new Chess(fen), "hard"); if (m) { hint = {from: m.from, to: m.to}; paint(); } } catch {} }, 60);
+      const e = engine();
+      if (!e) { setTimeout(() => fallback(fen), 60); return; }
+      sfWant = fen; e.postMessage("stop"); e.postMessage("position fen " + fen); e.postMessage("go movetime 1500");
+      setTimeout(() => { if (sfWant === fen && !hint) fallback(fen); }, 6000); // the engine never answered (blocked or still downloading): don't leave me with nothing
     }
     function paint() {
       const boardEl = root.querySelector(".chboard"); if (!boardEl) return;
@@ -5345,7 +5363,7 @@ const novaGraphs = {store: new Map(), n: 0};
       }
     }
     lobby();
-    return {stop() { stopped = true; clearInterval(poll); }};
+    return {stop() { stopped = true; clearInterval(poll); if (sf) { try { sf.terminate(); } catch {} sf = null; } }};
   }
 })();
 
