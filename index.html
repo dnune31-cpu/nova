@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prism · study helper</title>
+<title>LLM · study helper</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314151d'/><path d='M32 11 9 52h46z' fill='%237a74d6'/><path d='M32 11 9 52l20-14z' fill='%23f4f5ff'/><path d='M9 52h46L29 38z' fill='%23c2b4ff'/><path d='M32 11 9 52h46z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/></svg>">
 <meta name="theme-color" content="#14151d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -722,7 +722,7 @@ form#f{width:calc(100% - 20px)}
 @media (max-width:900px){.chwrap{grid-template-columns:minmax(0,560px)}}
 @media (max-width:760px){#gamesView{padding:14px 12px 30px}.bjcard{width:62px;height:90px}.bjcard .mid{font-size:28px}}
 
-/* Prism Cards (planets look) */
+/* LLM Cards (planets look) */
 .nc{position:relative;overflow:hidden;border-radius:22px;border:1px solid #2e2540;background:radial-gradient(ellipse at 50% 45%,#2a1f3d,#120e1c 72%);min-height:min(660px,80vh);display:flex;flex-direction:column;font-family:"Inter",system-ui,sans-serif;max-width:900px}
 .ncstars{position:absolute;inset:0;pointer-events:none}
 .ncstars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:ncTw 3s ease-in-out infinite}
@@ -1114,7 +1114,7 @@ body.docmode #ferr{font:11pt Arial,sans-serif;color:#b3261e;margin:0}
 #docView hr{border:0;border-top:1px solid #e0e0e0;margin:6px 0}
 @media (max-width:1180px){body.docmode #docSide{display:none}}
 @media (max-width:700px){#docTop .dmenu,#docTop .dshare{display:none}body.docmode #chatView{padding-top:128px}body.docmode #log{padding:40px 24px 0}body.docmode #f{padding:0 24px 300px}}
-/* ===== Prism · dark theme =====
+/* ===== LLM · dark theme =====
    Dark neutral greys with one warm accent. No starfield: the page is plain and quiet. */
 #sky{display:none}
 #authView{background:var(--c-bg,#1f1f1e)}
@@ -1140,7 +1140,7 @@ body.docmode #ferr{font:11pt Arial,sans-serif;color:#b3261e;margin:0}
 .sbicon{width:32px;height:32px;border-radius:8px}.sbicon svg{width:18px;height:18px}
 #authView .card{background:#232321;border:1px solid #33322f;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (max-width:560px){#model{max-width:28vw;text-overflow:ellipsis}}
-/* ===== Prism · glass theme =====
+/* ===== LLM · glass theme =====
    One soft glow of colour sits behind everything; the sidebar, typing box, bubbles and cards are frosted panes on top of it. */
 :root{--c-bg:#12131a;--c-side:rgba(255,255,255,.045);--c-line:rgba(255,255,255,.09);--c-line2:rgba(255,255,255,.14);--c-text:#eef0f6;--c-muted:#a2a8ba;--c-input:rgba(255,255,255,.075);--c-user:rgba(255,255,255,.09);--c-hover:rgba(255,255,255,.07);
   --glass-bg:radial-gradient(1100px 620px at 82% -12%,#3a4670 0,transparent 62%),radial-gradient(900px 640px at -6% 108%,#4d2f5c 0,transparent 60%),radial-gradient(700px 500px at 55% 120%,#1f3d55 0,transparent 60%),#101116}
@@ -2554,7 +2554,7 @@ html[dir='rtl'].offline .icon-offline {
 <section id="authView" hidden>
   <div class="card">
     <canvas id="authSwirl" width="192" height="192" aria-hidden="true"></canvas>
-    <h1 id="authTitle">Welcome to Prism</h1>
+    <h1 id="authTitle">Welcome to LLM</h1>
     <p class="sub" id="authSub">Your study helper. Log in or create an account to start.</p>
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" role="tab" data-mode="login" aria-selected="true">Log in</button>
@@ -2572,7 +2572,7 @@ html[dir='rtl'].offline .icon-offline {
 </section>
 
 <div id="appView" hidden>
-  <nav class="rail" aria-label="Prism">
+  <nav class="rail" aria-label="LLM">
     <button class="rbtn new" id="rNew" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="rbtn" id="rChats" title="Your chats" aria-label="Your chats" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button>
     <button class="rbtn" id="rNeuron" title="Study map" aria-label="Study map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l6 4 6-5M12 11l-4 8M12 11l6 7"/><circle cx="6" cy="7" r="1.8" fill="currentColor"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/><circle cx="8" cy="19" r="1.5" fill="currentColor"/><circle cx="18" cy="18" r="1.8" fill="currentColor"/></svg></button>
@@ -2596,7 +2596,7 @@ html[dir='rtl'].offline .icon-offline {
     <div class="app" id="chatView">
       <header class="top">
         <canvas id="headSwirl" width="68" height="68" aria-hidden="true"></canvas>
-        <h1>Prism</h1>
+        <h1>LLM</h1>
         <span id="chatTitle"></span>
       </header>
       <main id="log" aria-live="polite"></main>
@@ -2608,7 +2608,7 @@ html[dir='rtl'].offline .icon-offline {
         </div>
         <div class="tray" id="tray"></div>
         <div class="row">
-          <textarea id="q" rows="1" placeholder="Ask a question or paste a problem" aria-label="Message Prism"></textarea>
+          <textarea id="q" rows="1" placeholder="Ask a question or paste a problem" aria-label="Message LLM"></textarea>
           <button id="send" type="submit" aria-label="Send">↑</button>
         </div>
         <div class="tools">
@@ -2624,14 +2624,14 @@ html[dir='rtl'].offline .icon-offline {
 
     <section id="neuronView" hidden>
 <div class="nhead">
-<div><h2>Study map</h2><p>Every star is an idea you've studied with Prism. Tap one for a summary, or say "the ___ star" in a chat to review it.</p></div>
+<div><h2>Study map</h2><p>Every star is an idea you've studied with LLM. Tap one for a summary, or say "the ___ star" in a chat to review it.</p></div>
 <div class="nacts"><button class="ghost" type="button" id="nTidy" title="Merge duplicates, sort into subjects and redraw the strings">Tidy up</button><button class="ghost" type="button" id="nSelect">Select</button><button class="ghost" type="button" id="nFit">Recenter</button></div>
 </div>
 <div class="nsubs" id="nSubs" hidden></div>
 <div class="nwrap">
 <canvas id="nCanvas" aria-label="Your constellation of concepts"></canvas>
 <div class="ncount" id="nCount"></div>
-<div class="nempty" id="nEmpty" hidden><b>Your map is empty for now</b><span>Ask Prism about anything you're studying and the ideas you cover will show up here as points of light, strung to the ideas they connect to.</span></div>
+<div class="nempty" id="nEmpty" hidden><b>Your map is empty for now</b><span>Ask LLM about anything you're studying and the ideas you cover will show up here as points of light, strung to the ideas they connect to.</span></div>
 <div class="nselbar" id="nSelBar" hidden><span id="nSelN">Tap stars to select them</span><button type="button" id="nSelAll">Select all</button><button type="button" id="nSelDel" class="danger" disabled>Delete</button><button type="button" id="nSelCancel">Done</button></div>
 <div class="ncard" id="nCard" hidden></div>
 </div>
@@ -2655,7 +2655,7 @@ let spin = 1, spinTarget = 1;
 /* (the old starfield is gone: the Sunbeam background is plain CSS) */
 (() => { const cv = document.getElementById("sky"); if (cv) cv.hidden = true; })();
 
-/* the Prism mark (logo + welcome screen): a cut-glass prism. Three facets meet at a point inside the triangle, each catching a
+/* the LLM mark (logo + welcome screen): a cut-glass triangle. Three facets meet at a point inside the triangle, each catching a
    different amount of light, with a bright rim. Nothing moves. (Still called swirl() because the rest of the page starts it by that name.) */
 function swirl(cv) {
   const ctx = cv.getContext("2d"), u = cv.width / 64;
@@ -2723,7 +2723,7 @@ function setMode(mode) {
   const admin = mode === "admin";
   $("tabs").hidden = admin;
   $("nameField").hidden = mode !== "register";
-  $("authTitle").textContent = admin ? "Admin login" : "Welcome to Prism";
+  $("authTitle").textContent = admin ? "Admin login" : "Welcome to LLM";
   $("authSub").textContent = admin ? "Only the site admin can log in here." : "Your study helper. Log in or create an account to start.";
   $("aSubmit").textContent = mode === "register" ? "Create account" : "Log in";
   $("adminLink").textContent = admin ? "Back to normal login" : "Admin";
@@ -2877,7 +2877,7 @@ function welcome() {
   log.innerHTML = `<div class="empty">
     <canvas width="240" height="240" aria-hidden="true"></canvas>
     <h2>What are we studying today${first ? ", " + esc(first) : ""}?</h2>
-    <p>Ask about any subject, add a photo of a problem, attach notes, or paste a link for Prism to read.</p>
+    <p>Ask about any subject, add a photo of a problem, attach notes, or paste a link for LLM to read.</p>
     <div class="chips">${starters.map(s => `<button class="chip" type="button">${s}</button>`).join("")}</div>
   </div>`;
   swirl(log.querySelector("canvas"), 420);
@@ -3186,7 +3186,7 @@ function renderAdmin({users, log: events, announce, cheats, orphans, trash}) {
 <div class="stat"><b>$${users.reduce((t, x) => t + (x.cost || 0), 0).toFixed(2)}</b><span>Spent (estimated)</span></div>
     </div>
     <h3 class="sect">Announcement</h3>
-<div class="annbox"><input id="annIn" maxlength="280" placeholder="Write a message everyone sees when they open Prism" aria-label="Announcement"><button type="button" class="sprim" id="annPost">Post</button><button type="button" class="ghost" id="annClear">Clear</button><span class="saved" id="annMsg"></span></div>
+<div class="annbox"><input id="annIn" maxlength="280" placeholder="Write a message everyone sees when they open LLM" aria-label="Announcement"><button type="button" class="sprim" id="annPost">Post</button><button type="button" class="ghost" id="annClear">Clear</button><span class="saved" id="annMsg"></span></div>
 <h3 class="sect">Cheats</h3>
 <div class="annbox"><button type="button" class="ghost" id="cheatBtn"></button><span class="saved" id="cheatMsg">Only you see these. Word Bomb shows you a word to type (Tab fills it in), chess puts a tiny dot in the top corner of the square to move from (left corner) and to (right corner), and The Lineup marks the other player's person with 👀.</span></div>
 <h3 class="sect">People</h3>
@@ -3199,7 +3199,7 @@ function renderAdmin({users, log: events, announce, cheats, orphans, trash}) {
     <h3 class="sect">Recent logins</h3>
     <div class="loglist" id="logRows"></div>
     <h3 class="sect">Start over</h3>
-    <div class="annbox"><input id="wipeIn" maxlength="5" placeholder="Type ERASE" aria-label="Type ERASE to confirm" autocomplete="off"><button type="button" class="ghost" id="wipeGo">Erase all accounts and progress</button><span class="saved" id="wipeMsg">Deletes every Prism account, chat and saved progress, yours included. Moo-llion is kept. This can't be undone.</span></div>`;
+    <div class="annbox"><input id="wipeIn" maxlength="5" placeholder="Type ERASE" aria-label="Type ERASE to confirm" autocomplete="off"><button type="button" class="ghost" id="wipeGo">Erase all accounts and progress</button><span class="saved" id="wipeMsg">Deletes every LLM account, chat and saved progress, yours included. Moo-llion is kept. This can't be undone.</span></div>`;
   $("wipeGo").onclick = async () => {
     const wm = $("wipeMsg");
     if ($("wipeIn").value.trim() !== "ERASE") { wm.textContent = "Type ERASE (in capitals) in the box first."; return; }
@@ -3289,13 +3289,13 @@ lc.append(li, ls);
       const paint = () => { b.className = "pill " + (u.blocked ? "no" : "ok"); b.textContent = u.blocked ? "Blocked" : "Active"; b.title = u.blocked ? "Click to let them back in" : "Click to block"; };
       paint();
       b.onclick = async () => {
-        if (!u.blocked && !confirm(`Block ${u.name}? They won't be able to use Prism.`)) return;
+        if (!u.blocked && !confirm(`Block ${u.name}? They won't be able to use LLM.`)) return;
         try { await api("/api/admin", {method: "POST", body: JSON.stringify({email: u.email, blocked: !u.blocked})}); u.blocked = !u.blocked; paint(); }
         catch (err) { alert(err.message); }
       };
       acc.appendChild(b);
 const tb = document.createElement("button"); tb.type = "button";
-const paintT = () => { tb.className = "pill trollpill" + (u.troll ? " on" : ""); tb.textContent = u.troll ? "🤡 Troll on" : "Troll"; tb.title = u.troll ? "Click to turn troll mode off" : "Troll mode: every answer Prism gives them becomes the troll message"; };
+const paintT = () => { tb.className = "pill trollpill" + (u.troll ? " on" : ""); tb.textContent = u.troll ? "🤡 Troll on" : "Troll"; tb.title = u.troll ? "Click to turn troll mode off" : "Troll mode: every answer LLM gives them becomes the troll message"; };
 paintT();
 tb.onclick = async () => {
 try { await api("/api/admin", {method: "POST", body: JSON.stringify({email: u.email, troll: !u.troll})}); u.troll = !u.troll; paintT(); }
@@ -3304,7 +3304,7 @@ catch (err) { alert(err.message); }
 acc.appendChild(tb);
       // device ban: the cover stops opening on their devices
       const vb = document.createElement("button"); vb.type = "button";
-      const paintV = () => { vb.className = "pill " + (u.devban ? "no" : "ok"); vb.textContent = u.devban ? "Device banned" : "Ban device"; vb.title = u.devban ? "Click to let their devices open Prism again" : "The cover page stops opening on every device they've used, and on any device they log in from later"; };
+      const paintV = () => { vb.className = "pill " + (u.devban ? "no" : "ok"); vb.textContent = u.devban ? "Device banned" : "Ban device"; vb.title = u.devban ? "Click to let their devices open LLM again" : "The cover page stops opening on every device they've used, and on any device they log in from later"; };
       paintV();
       vb.onclick = async () => {
         if (!u.devban && !confirm(`Ban ${u.name}'s devices?\n\nThe secret word will stop working on every browser they've used, and on any they log in from later. They can still get in from a private window or a new browser until they try to log in there.`)) return;
@@ -3353,7 +3353,7 @@ acc.appendChild(tb);
     ob.innerHTML = `<h3 class="sect">Banned devices from deleted accounts</h3><div class="loglist"></div>`;
     for (const o of orphans) {
       const d = document.createElement("div"); d.className = "logrow"; d.textContent = `${o.email} · ${o.devices} device${o.devices === 1 ? "" : "s"} still banned `;
-      const x = document.createElement("button"); x.type = "button"; x.className = "pill ok"; x.textContent = "Restore"; x.title = "Lift the ban so these devices can open Prism and sign up again";
+      const x = document.createElement("button"); x.type = "button"; x.className = "pill ok"; x.textContent = "Restore"; x.title = "Lift the ban so these devices can open LLM and sign up again";
       x.onclick = async () => { x.disabled = true; try { await api("/api/admin", {method: "POST", body: JSON.stringify({email: o.email, restoreDevices: true})}); d.remove(); if (!ob.querySelector(".logrow")) ob.innerHTML = ""; } catch (err) { x.disabled = false; alert(err.message); } };
       d.appendChild(x); ob.querySelector(".loglist").appendChild(d);
     }
@@ -3415,7 +3415,7 @@ $("nSelDel").onclick = async () => {
 };
 $("nTidy").onclick = async () => {
   if (!NV.nodes.length) return;
-  if (!confirm("Prism will merge duplicate stars, sort every star into a subject, and redraw the strings so only related ideas connect. It uses a tiny bit of credit. Go ahead?")) return;
+  if (!confirm("LLM will merge duplicate stars, sort every star into a subject, and redraw the strings so only related ideas connect. It uses a tiny bit of credit. Go ahead?")) return;
   const b = $("nTidy"); b.disabled = true; b.textContent = "Tidying…";
   try {
     const r = await api("/api/neuron", {method: "POST", body: JSON.stringify({action: "tidy"})});
@@ -3712,7 +3712,7 @@ function drawNeuronCard() {
 <div class="meta"><span class="subj"><i style="background:rgb(${subjC(n.subject)})"></i>${esc(n.subject || "Other")}</span> · studied ${n.count} time${n.count === 1 ? "" : "s"} · last ${esc(ago(n.last))}</div>
 <div class="sumhead"><p class="lbl">Everything you've covered</p><button class="sre" type="button" title="Rewrite the summary">↻</button></div>
 <div class="nsum"><span class="think">Gathering everything you've covered…</span></div>
-<div class="nbtns"><button class="nask" type="button">Review with Prism</button><button class="rm" type="button">Remove</button></div>
+<div class="nbtns"><button class="nask" type="button">Review with LLM</button><button class="rm" type="button">Remove</button></div>
 ${nb.length ? `<p class="lbl">Strung to</p><div class="nb"></div>` : ""}
 ${inChats.length ? `<p class="lbl">Chats about it</p><div class="cl"></div>` : ""}`;
   card.querySelector("h3").textContent = n.label;
@@ -3830,10 +3830,10 @@ async function loadSummary(n, force) {
   requestAnimationFrame(frame);
 })();
 
-/* ---------- ignite: galaxy that forms while Prism thinks ---------- */
+/* ---------- ignite: galaxy that forms while LLM thinks ---------- */
 function igniteLoader(el, model) {
   const body = el.querySelector(".body");
-  body.innerHTML = `<span class="think ig">Prism is thinking…</span>`;
+  body.innerHTML = `<span class="think ig">LLM is thinking…</span>`;
   // the galaxy takes the place of the little gold dot beside the bubble
   const cv = document.createElement("canvas");
   cv.width = cv.height = 96; cv.className = "igdot"; cv.setAttribute("aria-hidden", "true");
@@ -3887,7 +3887,7 @@ function igniteLoader(el, model) {
     if (!doneAt) p = Math.min(.92, 1 - Math.exp(-(t - t0) / T));
     else p = Math.min(1, p + (t - last) * .0045);
     last = t;
-    label.textContent = doneAt ? "Here it comes…" : p < .4 ? "Prism is thinking…" : p < .75 ? "Connecting ideas…" : "Almost there…";
+    label.textContent = doneAt ? "Here it comes…" : p < .4 ? "LLM is thinking…" : p < .75 ? "Connecting ideas…" : "Almost there…";
     draw(t);
     if (doneAt && p >= 1 && t - doneAt > 260 && onDone) { const r = onDone; onDone = null; stopped = true; r(); return; }
     requestAnimationFrame(frame);
@@ -3955,7 +3955,7 @@ function igniteLoader(el, model) {
   form.addEventListener("submit", () => { if (busy) { try { localStorage.removeItem(DK); } catch {} } });
 
   // browser tab shows the current chat's name
-  const setTitle = () => { const t = $("chatTitle").textContent.trim(); document.title = t ? t + " · Prism" : "Prism · study helper"; };
+  const setTitle = () => { const t = $("chatTitle").textContent.trim(); document.title = t ? t + " · LLM" : "LLM · study helper"; };
   new MutationObserver(setTitle).observe($("chatTitle"), {childList: true, characterData: true, subtree: true});
 
   // press "/" anywhere to jump to the message box
@@ -3981,7 +3981,7 @@ function igniteLoader(el, model) {
   // brand + close button at the top of the sidebar
   const top = document.createElement("div");
   top.className = "sbtop";
-  top.innerHTML = '<div class="brand"><canvas id="sbSwirl" width="64" height="64" aria-hidden="true"></canvas><span>Prism</span></div><button class="sbicon" type="button" id="sbClose" aria-label="Close sidebar" title="Close sidebar">' + SIDE + '</button>';
+  top.innerHTML = '<div class="brand"><canvas id="sbSwirl" width="64" height="64" aria-hidden="true"></canvas><span>LLM</span></div><button class="sbicon" type="button" id="sbClose" aria-label="Close sidebar" title="Close sidebar">' + SIDE + '</button>';
   rail.prepend(top);
 
   // labeled buttons
@@ -4034,7 +4034,7 @@ function igniteLoader(el, model) {
   document.querySelector("#f .tools").appendChild($("send"));
   const p = document.createElement("p");
   p.className = "disclaim";
-  p.textContent = "Prism is AI and can make mistakes. Please double-check important answers.";
+  p.textContent = "LLM is AI and can make mistakes. Please double-check important answers.";
   $("f").after(p);
 
   // open / close the sidebar (a drawer on phones)
@@ -4070,7 +4070,7 @@ function igniteLoader(el, model) {
       '<div class="dmenu"><span>File</span><span>Edit</span><span class="dview" role="button" tabindex="0">View</span><span>Insert</span><span>Format</span><span>Tools</span><span>Help</span></div>' +
       '<div class="dbar"><span>↶</span><span>↷</span><span>⎙</span><i></i><span>100% ▾</span><i></i><span>Normal text ▾</span><i></i><span>Arial ▾</span><i></i><span>−</span><span class="box">11</span><span>+</span><i></i><b>B</b><em>I</em><u>U</u><span>A</span><i></i><span>≡ ▾</span><span>☰ ▾</span></div><div class="druler"></div>';
     const side = document.createElement("div"); side.id = "docSide";
-    side.innerHTML = '<button type="button" class="dback" title="Back to Prism" aria-label="Back to Prism">←</button><div class="dhead"><span>Document tabs</span><button type="button" class="dnew" title="New document" aria-label="New document">+</button></div><div class="dtab">▤ <span></span></div><p>Headings you add to the document will appear here.</p>';
+    side.innerHTML = '<button type="button" class="dback" title="Back to LLM" aria-label="Back to LLM">←</button><div class="dhead"><span>Document tabs</span><button type="button" class="dnew" title="New document" aria-label="New document">+</button></div><div class="dtab">▤ <span></span></div><p>Headings you add to the document will appear here.</p>';
     document.body.append(top, side);
     const KEY = "nova-doc", realIcon = document.querySelector('link[rel="icon"]');
     const iconHref = realIcon ? realIcon.getAttribute("href") : "", docIcon = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 36'><path d='M3 0h15l10 10v23a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z' fill='%234a86e8'/><path d='M7 18h14M7 23h14M7 28h9' stroke='white' stroke-width='2'/></svg>";
@@ -4088,7 +4088,7 @@ function igniteLoader(el, model) {
         if (typeof closePops === "function") closePops();
         ["neuronView", "adminView", "gamesView"].forEach(id => { if ($(id)) $(id).hidden = true; });
         $("chatView").hidden = false; names(); setTimeout(() => $("q").focus(), 50);
-      } else { const t = $("chatTitle").textContent.trim(); document.title = t ? t + " · Prism" : "Prism · study helper"; }
+      } else { const t = $("chatTitle").textContent.trim(); document.title = t ? t + " · LLM" : "LLM · study helper"; }
     }
     btn.onclick = e => { e.stopPropagation(); set(true); };
     top.querySelector(".dicon").onclick = side.querySelector(".dback").onclick = () => set(false);
@@ -4312,7 +4312,7 @@ document.addEventListener("keydown", e => {
   });
 })();
 
-/* ---------- galaxy lens: let Prism see your screen ---------- */
+/* ---------- galaxy lens: let LLM see your screen ---------- */
 (() => {
   const can = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
   const view = $("chatView");
@@ -4331,7 +4331,7 @@ document.addEventListener("keydown", e => {
   lens.innerHTML = '<div class="lring"></div><video muted playsinline autoplay></video><canvas class="lstill" aria-hidden="true"></canvas><div class="lflash"></div>' +
     '<button type="button" class="lx" aria-label="Stop sharing" title="Stop sharing">✕</button>' +
     '<span class="ltag"><i></i><span class="ltxt">Live</span></span>' +
-    '<button type="button" class="llook" title="Prism reads your screen and helps with what\'s there">Look now</button>' +
+    '<button type="button" class="llook" title="LLM reads your screen and helps with what\'s there">Look now</button>' +
     '<b class="ls s1"></b><b class="ls s2"></b><b class="ls s3"></b>';
   view.appendChild(lens);
   const video = lens.querySelector("video"), still = lens.querySelector(".lstill"), ltxt = lens.querySelector(".ltxt");
@@ -4356,8 +4356,8 @@ document.addEventListener("keydown", e => {
     return c;
   }
 
-  // "last look": when Prism shares the same window it lives in, the shared picture shows Prism itself
-  // whenever you're on the Prism tab. So while you're on another tab, keep grabbing what the screen
+  // "last look": when LLM shares the same window it lives in, the shared picture shows LLM itself
+  // whenever you're on the LLM tab. So while you're on another tab, keep grabbing what the screen
   // shows, and when you come back to type, use that picture instead.
   function grabLast() {
     if (!stream || !document.hidden) return;
@@ -4374,10 +4374,10 @@ document.addEventListener("keydown", e => {
       if (still.width !== last.c.width || still.height !== last.c.height) { still.width = last.c.width; still.height = last.c.height; }
       still.getContext("2d").drawImage(last.c, 0, 0);
       ltxt.textContent = "Last look · " + ago(last.at);
-      lens.title = "Prism will use this picture of your other tab when you send";
+      lens.title = "LLM will use this picture of your other tab when you send";
     } else {
       ltxt.textContent = "Live";
-      lens.title = "Prism takes a snapshot of this each time you send";
+      lens.title = "LLM takes a snapshot of this each time you send";
     }
   }
   document.addEventListener("visibilitychange", () => {
@@ -4500,7 +4500,7 @@ function tutorOn() { const b = document.getElementById("bTutor"); return !!b && 
   b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg><span>Tutor</span>';
   const set = on => {
     b.setAttribute("aria-pressed", String(on));
-    b.title = on ? "Tutor mode is on: Prism teaches step by step. Click to get straight answers." : "Turn on tutor mode: Prism teaches step by step instead of just answering";
+    b.title = on ? "Tutor mode is on: LLM teaches step by step. Click to get straight answers." : "Turn on tutor mode: LLM teaches step by step instead of just answering";
     try { localStorage.setItem("nova-tutor", on ? "1" : "0"); } catch {}
   };
   let saved = false; try { saved = localStorage.getItem("nova-tutor") === "1"; } catch {}
@@ -4514,7 +4514,7 @@ function tutorOn() { const b = document.getElementById("bTutor"); return !!b && 
   const box = $("admBox"), modal = $("settings");
   if (!box || !modal) return;
   const wrap = document.createElement("div");
-  wrap.innerHTML = '<p class="slbl">Custom instructions</p><div class="scard col"><span class="smuted">Tell Prism how to answer you in every chat: your classes, how much detail you want, how to format math.</span>' +
+  wrap.innerHTML = '<p class="slbl">Custom instructions</p><div class="scard col"><span class="smuted">Tell LLM how to answer you in every chat: your classes, how much detail you want, how to format math.</span>' +
     '<textarea id="instrBox" rows="5" maxlength="1500" placeholder="e.g. I\'m in AP Calc BC and AP Bio. Put each math step on its own line and box the final answer."></textarea>' +
     '<div class="instrrow"><span class="smuted" id="instrCount">0 / 1500</span><span class="saved" id="instrMsg"></span><button type="button" class="sprim" id="instrSave">Save</button></div></div>';
   box.before(wrap);
@@ -4783,7 +4783,7 @@ const novaGraphs = {store: new Map(), n: 0};
     {id: "chess", name: "Chess", icon: "♞", cls: "c1", sub: () => "Play a friend with a room code", start: startChess},
     {id: "bj", name: "Blackjack", icon: "🂡", cls: "c2", sub: () => `Beat the dealer · ${store.get("nova-bj-chips", 1000).toLocaleString()} chips`, start: startBlackjack},
     {id: "2048", name: "2048", icon: "🔢", cls: "c3", sub: () => { const b = store.get("nova-2048-best", 0); return b ? `Best ${b.toLocaleString()}` : "Slide and merge"; }, start: start2048},
-    {id: "cards", name: "Prism Cards", icon: "🪐", cls: "c4", sub: () => "UNO-style · 2 to 4 friends", start: root => startNovaCards(root)},
+    {id: "cards", name: "LLM Cards", icon: "🪐", cls: "c4", sub: () => "UNO-style · 2 to 4 friends", start: root => startNovaCards(root)},
     {id: "wordbomb", name: "Word Bomb", icon: "💣", cls: "c5", sub: () => "Type fast · 1 to 8 friends", start: root => startWordBomb(root)},
     {id: "lineup", name: "The Lineup", icon: "🕵️", cls: "c6", sub: () => "Guess their person · 2 players", start: startLineup},
   ];
@@ -5367,7 +5367,7 @@ const novaGraphs = {store: new Map(), n: 0};
   }
 })();
 
-/* ---------- shared: "+ Add bot" menu and difficulty chips (Word Bomb, Prism Cards) ---------- */
+/* ---------- shared: "+ Add bot" menu and difficulty chips (Word Bomb, LLM Cards) ---------- */
 const NOVA_BOT_LV = {easy: ["Easy", "slow, makes mistakes"], medium: ["Medium", "a fair fight"], hard: ["Hard", "fast, rarely misses"]};
 function novaBotChip(lv) { return `<span class="botchip ${lv}">${(NOVA_BOT_LV[lv] || NOVA_BOT_LV.medium)[0]}</span>`; }
 function novaBotAdd(onPick) {
@@ -5383,7 +5383,7 @@ function novaBotAdd(onPick) {
   return wrap;
 }
 
-/* ---------- Prism Cards: UNO-style card game for 2 to 4 friends (planets look) ---------- */
+/* ---------- LLM Cards: UNO-style card game for 2 to 4 friends (planets look) ---------- */
 function startNovaCards(root) {
   const VAL = {skip: "⊘", rev: "⇄", wild: "✦", "+4": "+4", "+2": "+2"};
   const CNAME = {r: "Red", y: "Gold", g: "Green", b: "Blue"};
@@ -5406,7 +5406,7 @@ function startNovaCards(root) {
     root.innerHTML = '<div class="chlobby"><div class="chcard"><b>Start a game</b><p>Get a room code and share it with up to 3 friends. You start the game when everyone is in.</p><button type="button" class="gbtn gold ncnew">Create room</button></div>' +
       '<div class="chcard"><b>Join a game</b><p>Type the code your friend gave you.</p><div class="chjoin"><input maxlength="6" placeholder="ROOM CODE" aria-label="Room code" autocapitalize="characters"><button type="button" class="gbtn gold">Join</button></div></div>' +
       (saved ? `<button type="button" class="chrejoin">Rejoin room ${esc2(saved)}</button>` : "") + '<p class="cherr" role="alert"></p>' +
-      '<div class="ncrules"><b>How to play</b><span>Match the top card by color or by number/symbol. ⊘ skips the next player, ⇄ reverses the order, +2 makes the next player draw 2. ✦ wild cards let you pick the color, +4 also makes the next player draw 4. Can\'t play? Draw a card. Press <em>PRISM!</em> when you\'re down to one card, or someone can catch you and you draw 2. First to empty their hand wins.</span></div></div>';
+      '<div class="ncrules"><b>How to play</b><span>Match the top card by color or by number/symbol. ⊘ skips the next player, ⇄ reverses the order, +2 makes the next player draw 2. ✦ wild cards let you pick the color, +4 also makes the next player draw 4. Can\'t play? Draw a card. Press <em>LLM!</em> when you\'re down to one card, or someone can catch you and you draw 2. First to empty their hand wins.</span></div></div>';
     const errEl = root.querySelector(".cherr"), inp = root.querySelector("input");
     const go = async (action, c) => {
       errEl.textContent = "";
@@ -5522,7 +5522,7 @@ function startNovaCards(root) {
     const B = (t, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "gbtn " + cls; b.textContent = t; b.onclick = fn; btns.appendChild(b); return b; };
     const mine = room.players[room.me] || {};
     if (room.status === "playing") {
-      if (room.hand.length <= 2 && !mine.called) B("PRISM!", "gold ncall", () => act("call"));
+      if (room.hand.length <= 2 && !mine.called) B("LLM!", "gold ncall", () => act("call"));
       if (myTurn && room.drew != null) B("Pass", "", () => act("pass"));
       if (room.catchable != null && room.catchable !== room.me) B(`Catch ${room.players[room.catchable]?.name}!`, "nccatch", () => act("catch"));
     }
@@ -5647,7 +5647,7 @@ function startNovaCards(root) {
       toast(`${nm(ev.by)} caught ${ev.target === r.me ? "you" : nm(ev.target)}! +2`, "big");
       await sendCards(ev.target, 2);
     } else if (ev.type === "call") {
-      if (ev.by !== r.me) toast(`${nm(ev.by)}: PRISM!`, "gold");
+      if (ev.by !== r.me) toast(`${nm(ev.by)}: LLM!`, "gold");
     } else if (ev.type === "leave") toast(`${old.players[ev.by]?.name || "Someone"} left`);
     else if (ev.type === "pass" && ev.by !== r.me) toast(`${nm(ev.by)} passed`);
   }

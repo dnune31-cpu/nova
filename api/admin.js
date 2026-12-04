@@ -36,7 +36,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
-      // Erases every Prism account and everything saved for them (chats, study data, game rooms, sessions, the login log, the announcement).
+      // Erases every LLM account and everything saved for them (chats, study data, game rooms, sessions, the login log, the announcement).
       // Moo-llion and Alien Party data (keys starting moo: or ab:) is kept. This can't be undone, so the admin has to type ERASE.
       if (req.body?.wipe !== undefined) {
         if (req.body.wipe !== "ERASE") return res.status(400).json({ error: "Type ERASE to confirm." });
