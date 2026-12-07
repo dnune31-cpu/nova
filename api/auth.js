@@ -32,7 +32,7 @@ export default async function handler(req, res) {
     if (action === "register") {
       if (!validUsername(email)) return res.status(400).json({ error: "Usernames are 3 to 40 letters or numbers (dots, dashes and underscores are fine, no spaces)." });
       const cleanName = (String(name || "").trim() || String(req.body?.email || "").trim()).slice(0, 40); // shown as typed; the lowercased form is the account's id
-      if (typeof password !== "string" || password.length < 8) return res.status(400).json({ error: "Use a password with at least 8 characters." });
+      if (typeof password !== "string" || !password) return res.status(400).json({ error: "Enter a password." }); // any length is allowed
       if (password.length > 200) return res.status(400).json({ error: "That password is too long." });
       
 

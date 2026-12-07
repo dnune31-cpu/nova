@@ -1366,7 +1366,6 @@ $("authForm").addEventListener("submit", async e => {
   if (!email) { $("aErr").textContent = "Enter your username."; return; }
   if (authMode === "register" && !/^[a-z0-9][a-z0-9._@+-]{2,39}$/i.test(email)) { $("aErr").textContent = "Usernames are 3 to 40 letters or numbers. Dots, dashes and underscores are fine; no spaces."; return; }
   if (!password) { $("aErr").textContent = "Enter your password."; return; }
-  if (authMode === "register" && password.length < 8) { $("aErr").textContent = "Use a password with at least 8 characters."; return; }
   $("aSubmit").disabled = true;
   try {
     const d = await api("/api/auth", {method: "POST", body: JSON.stringify({action: authMode, name, email, password})});
