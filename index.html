@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LLM · study helper</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%23262624'/><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4.500v15' stroke='%23ecebe6' stroke-width='3.600'/><path d='M4 4.500v15' stroke='%23262624' stroke-width='2.200'/><path d='M4 5v14' stroke='%233ddc84' stroke-width='1.400'/><circle cx='15' cy='7.300' r='2.700' fill='%233ddc84'/><path d='M10 13h10M21.500 7.500v8' stroke='%23ecebe6' stroke-width='1.400'/><path d='M10.800 13l1.500 7.500M19.200 13l-1.500 7.500M15 13v7.500M12.300 20.500h5.400M11.500 16.700h7' stroke='%23ecebe6' stroke-width='.900'/></g></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%23262624'/><g fill='none' stroke='%23ecebe6' stroke-width='1.3' stroke-linejoin='round'><path d='M21.5 12.0L21.3 13.6L20.6 14.9L19.7 15.9L18.6 16.3L17.5 16.4L16.5 16.2L15.5 15.7L14.7 15.1L14.0 14.4L13.3 13.6L12.6 12.8L12.0 12.0L11.4 11.2L10.7 10.4L10.0 9.6L9.3 8.9L8.5 8.3L7.5 7.8L6.5 7.6L5.4 7.7L4.3 8.1L3.4 9.1L2.7 10.4L2.5 12.0L2.7 13.6L3.4 14.9L4.3 15.9L5.4 16.3L6.5 16.4L7.5 16.2L8.5 15.7L9.3 15.1L10.0 14.4L10.7 13.6L11.4 12.8L12.0 12.0L12.6 11.2L13.3 10.4L14.0 9.6L14.7 8.9L15.5 8.3L16.5 7.8L17.5 7.6L18.6 7.7L19.7 8.1L20.6 9.1L21.3 10.4L21.5 12.0z'/><path d='M18.6 12.0L18.5 13.1L18.0 14.1L17.4 14.7L16.6 15.0L15.8 15.1L15.1 14.9L14.5 14.6L13.9 14.2L13.4 13.7L12.9 13.1L12.4 12.6L12.0 12.0L11.6 11.4L11.1 10.9L10.6 10.3L10.1 9.8L9.5 9.4L8.9 9.1L8.2 8.9L7.4 9.0L6.6 9.3L6.0 9.9L5.5 10.9L5.4 12.0L5.5 13.1L6.0 14.1L6.6 14.7L7.4 15.0L8.2 15.1L8.9 14.9L9.5 14.6L10.1 14.2L10.6 13.7L11.1 13.1L11.6 12.6L12.0 12.0L12.4 11.4L12.9 10.9L13.4 10.3L13.9 9.8L14.5 9.4L15.1 9.1L15.8 8.9L16.6 9.0L17.4 9.3L18.0 9.9L18.5 10.9L18.6 12.0z'/></g></svg>">
 <meta name="theme-color" content="#262624">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
@@ -1279,18 +1279,17 @@ let spin = 1, spinTarget = 1;
 /* (the old starfield is gone: the Sunbeam background is plain CSS) */
 (() => { const cv = document.getElementById("sky"); if (cv) cv.hidden = true; })();
 
-/* the LLM mark (logo + welcome screen): a shot meter filled green, and a green ball dropping into the hoop (a "green" shot is one that goes in). Nothing moves.
+/* the LLM mark (logo + welcome screen): an infinity sign drawn as two fine parallel lines, one inside the other, off-white. Nothing moves.
    (Still called swirl() because the rest of the page starts it by that name.) */
 function swirl(cv) {
-  const ctx = cv.getContext("2d"), u = cv.width / 24, G = "#3ddc84", W = "#ecebe6";
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(u, 0, 0, u, 0, 0);
-  ctx.lineCap = ctx.lineJoin = "round";
-  const line = (d, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(new Path2D(d)); };
-  line("M4 4.500v15", W, 3.600); line("M4 4.500v15", "#262624", 2.200); line("M4 5v14", G, 1.400); // the shot meter, filled green
-  ctx.fillStyle = G; ctx.beginPath(); ctx.arc(15, 7.300, 2.700, 0, Math.PI * 2); ctx.fill();          // the ball, dropping in
-  line("M10 13h10M21.500 7.500v8", W, 1.400);                                                          // rim and backboard
-  line("M10.800 13l1.500 7.500M19.200 13l-1.500 7.500M15 13v7.500M12.300 20.500h5.400M11.500 16.700h7", W, .900); // net
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const ctx = cv.getContext("2d"), u = cv.width / 24;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = "#ecebe6"; ctx.lineCap = ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1, 1.05 * u);
+  for (const k of [1, .72]) { // the outer loop, then a smaller copy inside it
+    ctx.beginPath();
+    for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, d = 1 + Math.sin(a) ** 2, x = 12 + 11 * k * Math.cos(a) / d, y = 12 + 14.5 * k * Math.sin(a) * Math.cos(a) / d; i ? ctx.lineTo(x * u, y * u) : ctx.moveTo(x * u, y * u); }
+    ctx.closePath(); ctx.stroke();
+  }
 }
 
 const $ = id => document.getElementById(id);
