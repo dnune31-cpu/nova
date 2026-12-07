@@ -63,6 +63,9 @@ export const setJSON = (key, value, ...opts) => redis("SET", key, JSON.stringify
 
 export const normEmail = e => String(e || "").trim().toLowerCase();
 export const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 120;
+// People sign in with a username. Inside the site it is stored in the same "email" field accounts have always used (lowercased),
+// so everything saved under an account still lines up. Older accounts made with an email keep working: the email is their username.
+export const validUsername = e => /^[a-z0-9][a-z0-9._@+-]{2,39}$/.test(e);
 export const isAdminEmail = e => !!process.env.ADMIN_EMAIL && normEmail(e) === normEmail(process.env.ADMIN_EMAIL);
 // The owner's email never has to wait to be accepted. It's kept here as a fingerprint (SHA-256), not written out, so the address itself isn't in the code.
 const OWNER_HASHES = ["6b27f0b7b07102985ab8f9465707cfdea7a5c0b957137859758d78bae9af7a62", "22f004937d9607eb4b5867a9bff5297bf667de24cbcbacb6226b6a4b8a1ddeca"];

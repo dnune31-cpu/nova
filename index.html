@@ -1185,8 +1185,8 @@ body.docmode{background:#f8f9fb}
       <button type="button" role="tab" data-mode="register" aria-selected="false">Create account</button>
     </div>
     <form id="authForm" novalidate>
-      <label class="field" id="nameField" hidden><span>Name</span><input id="aName" autocomplete="name" maxlength="40"></label>
-      <label class="field"><span>Email</span><input id="aEmail" type="email" autocomplete="email" required></label>
+      <label class="field" id="nameField" hidden><span>Name</span><input id="aName" autocomplete="off" maxlength="40"></label>
+      <label class="field"><span>Username</span><input id="aEmail" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label>
       <label class="field"><span>Password</span><input id="aPass" type="password" autocomplete="current-password" required></label>
       <p class="aerr" id="aErr" role="alert"></p>
       <button class="primary" id="aSubmit" type="submit">Log in</button>
@@ -1339,7 +1339,7 @@ function setMode(mode) {
   authMode = mode;
   const admin = mode === "admin";
   $("tabs").hidden = admin;
-  $("nameField").hidden = mode !== "register";
+  $("nameField").hidden = true; // (no separate name any more: the username is the name)
   $("authTitle").textContent = admin ? "Admin login" : "Welcome to LLM";
   $("authSub").textContent = admin ? "Only the site admin can log in here." : "Your study helper. Log in or create an account to start.";
   $("aSubmit").textContent = mode === "register" ? "Create account" : "Log in";
@@ -1362,9 +1362,9 @@ function showAuth(msg) {
 
 $("authForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const name = $("aName").value.trim(), email = $("aEmail").value.trim(), password = $("aPass").value;
-  if (authMode === "register" && !name) { $("aErr").textContent = "Enter your name."; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("aErr").textContent = "Enter a valid email."; return; }
+  const email = $("aEmail").value.trim(), name = email, password = $("aPass").value;
+  if (!email) { $("aErr").textContent = "Enter your username."; return; }
+  if (authMode === "register" && !/^[a-z0-9][a-z0-9._@+-]{2,39}$/i.test(email)) { $("aErr").textContent = "Usernames are 3 to 40 letters or numbers. Dots, dashes and underscores are fine; no spaces."; return; }
   if (!password) { $("aErr").textContent = "Enter your password."; return; }
   if (authMode === "register" && password.length < 8) { $("aErr").textContent = "Use a password with at least 8 characters."; return; }
   $("aSubmit").disabled = true;
@@ -1382,7 +1382,7 @@ function enterApp(user) {
   me = user;
   $("authView").hidden = true; $("appView").hidden = false;
   $("rMe").textContent = (user.name || "?").trim().charAt(0).toUpperCase();
-  $("meName").textContent = user.name; $("meEmail").textContent = user.email;
+  $("meName").textContent = user.name; $("meEmail").textContent = String(user.email).toLowerCase() === String(user.name).toLowerCase() ? "" : user.email; // (a username is the name: don't show it twice)
   $("rAdmin").hidden = !user.admin;
   startSwirl("headSwirl", 160);
   fillModels();
@@ -2788,7 +2788,7 @@ function igniteLoader(el, model) {
   function openSettings() {
     closePops();
     $("setName").textContent = me?.name || "";
-    $("setEmail").textContent = me?.email || "";
+    $("setEmail").textContent = me && String(me.email).toLowerCase() !== String(me.name).toLowerCase() ? me.email : "";
     $("setAv").textContent = (me?.name || "?").trim().charAt(0).toUpperCase();
     drawAdmin(false);
     modal.hidden = false;

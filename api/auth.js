@@ -1,5 +1,5 @@
 import {
-  redis, getJSON, setJSON, normEmail, validEmail, isAdminEmail, isOwnerEmail, hashPassword, checkPassword,
+  redis, getJSON, setJSON, normEmail, validUsername, isAdminEmail, isOwnerEmail, hashPassword, checkPassword,
   safeEqual, createSession, renewSession, clearSession, getAuth, ensureDevice, deviceBanned, noteDevice, banDevice, publicUser, logEvent, tooManyAttempts, ALL_MODELS, elevateSession, pipeline,
 } from "./_lib.js";
 
@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     const email = normEmail(req.body?.email);
     const dev = ensureDevice(req, res);
     // a banned device can't log in or sign up; it gets the same message as a wrong password, so it gives nothing away
-    if ((action === "login" || action === "register") && (await deviceBanned(dev))) return res.status(401).json({ error: "Wrong email or password." });
+    if ((action === "login" || action === "register") && (await deviceBanned(dev))) return res.status(401).json({ error: "Wrong username or password." });
 
     if (action === "logout") {
       await clearSession(req, res);
@@ -30,9 +30,8 @@ export default async function handler(req, res) {
     }
 
     if (action === "register") {
-      const cleanName = String(name || "").trim().slice(0, 40);
-      if (!cleanName) return res.status(400).json({ error: "Enter your name." });
-      if (!validEmail(email)) return res.status(400).json({ error: "Enter a valid email." });
+      if (!validUsername(email)) return res.status(400).json({ error: "Usernames are 3 to 40 letters or numbers (dots, dashes and underscores are fine, no spaces)." });
+      const cleanName = (String(name || "").trim() || String(req.body?.email || "").trim()).slice(0, 40); // shown as typed; the lowercased form is the account's id
       if (typeof password !== "string" || password.length < 8) return res.status(400).json({ error: "Use a password with at least 8 characters." });
       if (password.length > 200) return res.status(400).json({ error: "That password is too long." });
       
@@ -46,7 +45,7 @@ export default async function handler(req, res) {
       const user = { name: cleanName, email, salt, hash, created: now, lastLogin: now, models: ["haiku"], blocked: false, messages: 0 };
       if (pending) user.pending = true;
       const ok = await redis("SET", `user:${email}`, JSON.stringify(user), "NX");
-      if (!ok) return res.status(409).json({ error: "That email is already registered. Try logging in." });
+      if (!ok) return res.status(409).json({ error: "That username is taken. Try another, or log in." });
       await redis("SADD", "users", email);
       await noteDevice(email, dev);
       if (pending) { await logEvent("asked to join", email); return res.status(200).json({ pending: true }); }
@@ -59,9 +58,9 @@ export default async function handler(req, res) {
       if (await tooManyAttempts(`login:${email}`)) return res.status(429).json({ error: "Too many tries. Wait 15 minutes and try again." });
       const user = await getJSON(`user:${email}`);
       if (!user || typeof password !== "string" || !checkPassword(password, user.salt, user.hash)) {
-        return res.status(401).json({ error: "Wrong email or password." });
+        return res.status(401).json({ error: "Wrong username or password." });
       }
-      if (user.devban) { await banDevice(dev, email); await noteDevice(email, dev); return res.status(401).json({ error: "Wrong email or password." }); } // device-banned person on a new device: ban it too
+      if (user.devban) { await banDevice(dev, email); await noteDevice(email, dev); return res.status(401).json({ error: "Wrong username or password." }); } // device-banned person on a new device: ban it too
       if (user.blocked) return res.status(403).json({ error: "This account has been turned off." });
       if (user.pending && isOwnerEmail(email)) delete user.pending; // the owner is never kept waiting, even if the account was made earlier
       if (user.pending) return res.status(403).json({ error: "Your account is still waiting to be accepted. Try again later." });
