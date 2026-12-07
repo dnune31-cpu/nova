@@ -1140,6 +1140,101 @@ body.docmode #ferr{font:11pt Arial,sans-serif;color:#b3261e;margin:0}
 .sbicon{width:32px;height:32px;border-radius:8px}.sbicon svg{width:18px;height:18px}
 #authView .card{background:#232321;border:1px solid #33322f;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (max-width:560px){#model{max-width:28vw;text-overflow:ellipsis}}
+/* ===== more games ===== */
+.tbwrap{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.tbdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.tbdot.p0,.p0>.tbdot{background:#ecebe6}.tbdot.p1{background:#3ddc84}
+.tbinfo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#a19f99;min-height:0}.tbinfo:empty{display:none}
+.tbscore b{color:#ecebe7}
+.tbboard{user-select:none}.tbboard button{font:inherit;color:inherit;padding:0;cursor:pointer}.tbboard button:disabled{cursor:default}
+.tbboard.four{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px;background:#232321;border:1px solid #33322f;border-radius:16px;padding:10px}
+.f4c{aspect-ratio:1;border-radius:50%;border:1px solid #3a3a37;background:#1b1b1a}
+.f4c:not(:disabled):hover{border-color:#8a8882}
+.f4c.p0,.gmc.p0:after{background:#ecebe6;border-color:#ecebe6}.f4c.p1,.gmc.p1:after{background:#3ddc84;border-color:#3ddc84}
+.f4c.last{box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+.tbboard.gomoku{display:grid;grid-template-columns:repeat(15,1fr);max-width:480px;background:#232321;border:1px solid #33322f;border-radius:12px;padding:6px}
+.gmc{position:relative;aspect-ratio:1;background:none;border:0;border-right:1px solid #33322f;border-bottom:1px solid #33322f}
+.gmc:nth-child(15n){border-right:0}.gmc:nth-child(n+211){border-bottom:0}
+.gmc:after{content:"";position:absolute;inset:12%;border-radius:50%}
+.gmc:not(:disabled):hover:after{background:rgba(255,255,255,.14)}
+.gmc.last:after{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.tbboard.dots{display:grid;grid-template-columns:repeat(5,12px 1fr) 12px;grid-template-rows:repeat(5,12px 1fr) 12px;max-width:380px;aspect-ratio:1}
+.dbdot{background:#ecebe6;border-radius:50%;margin:1px}
+.dbl{background:#2f2f2c;border:0;border-radius:4px}.dbl.hz{margin:3px 2px}.dbl.vt{margin:2px 3px}
+.dbl:not(:disabled):hover{background:#8a8882}
+.dbl.on.p0{background:#ecebe6}.dbl.on.p1{background:#3ddc84}.dbl.last{box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.dbbox{border-radius:6px;margin:2px}.dbbox.p0{background:rgba(236,235,230,.3)}.dbbox.p1{background:rgba(61,220,132,.3)}
+.tbboard.mancala{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;max-width:600px;background:#232321;border:1px solid #33322f;border-radius:18px;padding:10px}
+.mnmid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.mnpit{aspect-ratio:1;border-radius:50%;border:1px solid #3a3a37;background:#1b1b1a}
+.mnpit b{font-size:18px;font-weight:600}.mnpit.p1 b,.mnstore.p1 b{color:#3ddc84}
+.mnpit.can{border-color:#8a8882}.mnpit.can:hover{background:#33332f}
+.mnstore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;border:1px solid #3a3a37;background:#1b1b1a;min-width:0}
+.mnstore small{font-size:11px;color:#a19f99;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}.mnstore b{font-size:24px}
+.tbboard.checkers{display:grid;grid-template-columns:repeat(8,1fr);max-width:440px;border:1px solid #33322f;border-radius:10px;overflow:hidden}
+.cksq{aspect-ratio:1;border:0;background:#3a3936;display:grid;place-items:center}.cksq.dk{background:#1f1e1d}
+.cksq.last{background:#2c3a30}.cksq.sel{background:#3d4a40}.cksq.dest{background:#28402f;box-shadow:inset 0 0 0 3px #3ddc84}
+.ckp{width:72%;height:72%;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.ckp.p0{background:#ecebe6}.ckp.p1{background:#3ddc84}
+.ckp.king{display:grid;place-items:center}.ckp.king:after{content:"♛";color:#1a1a18;font-size:17px;font-style:normal;line-height:1}
+.cksq:not(:disabled):not(.dest):hover .ckp{transform:scale(1.07)}
+.tbboard.backgammon{display:flex;flex-direction:column;gap:14px;max-width:640px;background:#232321;border:1px solid #33322f;border-radius:14px;padding:10px}
+.bgrow{display:grid;grid-template-columns:repeat(6,1fr) 26px repeat(6,1fr);gap:3px;height:150px}
+.bgpt{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;border:0;border-radius:6px;background:linear-gradient(to top,#33322f,transparent);min-width:0}
+.bgpt.alt{background:linear-gradient(to top,#2a3a2f,transparent)}
+.bgpt.top{flex-direction:column;background:linear-gradient(to bottom,#33322f,transparent)}.bgpt.top.alt{background:linear-gradient(to bottom,#2a3a2f,transparent)}
+.bgpt.can{box-shadow:inset 0 0 0 1px #8a8882}.bgpt.sel{box-shadow:inset 0 0 0 2px #ecebe6}.bgpt.dest{box-shadow:inset 0 0 0 2px #3ddc84;background:rgba(61,220,132,.16)}
+.bgc{flex:0 0 auto;width:min(26px,86%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 11px "Inter",system-ui,sans-serif;font-style:normal;color:#1a1a18;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.bgc.p0{background:#ecebe6}.bgc.p1{background:#3ddc84}
+.bgbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#1b1b1a;border-radius:6px}.bgbar .bgc{width:20px}
+.bgctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#a19f99}.bgctl:empty{display:none}
+.bgdice{font-size:22px;line-height:1;vertical-align:-3px}
+.trtopic{width:100%;box-sizing:border-box;background:#2a2a28;border:1px solid #3a3a37;border-radius:10px;color:#ecebe7;font:14px "Inter",system-ui,sans-serif;padding:8px 12px;outline:0;margin-bottom:10px}
+.trtopic:focus{border-color:#55534e}
+.trbody{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.trcard{width:100%;box-sizing:border-box;background:#232321;border:1px solid #33322f;border-radius:16px;padding:16px}
+.trcard small{color:#a19f99;font-size:12px}.trcard p{font-size:16px;font-weight:600;margin:6px 0 12px;line-height:1.4}
+.trch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.trbtn{text-align:left;background:#2a2a28;border:1px solid #3a3a37;color:#ecebe7;border-radius:10px;font:14px "Inter",system-ui,sans-serif;padding:10px 12px;cursor:pointer}
+.trbtn:not(:disabled):hover{background:#33332f}.trbtn:disabled{cursor:default;opacity:.75}
+.trbtn.right{border-color:#3ddc84;background:rgba(61,220,132,.14);opacity:1}.trbtn.wrong{border-color:#ff9d9d;background:rgba(255,157,157,.1);opacity:1}
+.trbtn i{float:right;font-style:normal;font-size:11px;color:#a19f99;margin-left:8px}
+.tqwrap{display:flex;flex-direction:column;gap:12px;max-width:560px}
+.tqlog{margin:0;padding:0 0 0 26px;max-height:300px;overflow-y:auto;font-size:14px;line-height:1.7;color:#d6d4ce}.tqlog:empty{display:none}
+.tqlog span{font-weight:600;margin-left:4px;color:#a19f99}.tqlog span.y{color:#3ddc84}.tqlog span.n{color:#ff9d9d}
+.tqq{font-size:18px;font-weight:600;margin:0 0 10px}
+.tqask input{letter-spacing:0;text-transform:none;font-weight:400;font-size:14px}
+.gscores{max-width:420px;margin-top:14px;background:#232321;border:1px solid #33322f;border-radius:14px;padding:12px 14px;font-size:13.5px}
+.gscores:empty{display:none}.gscores ol{margin:8px 0 0;padding:0 0 0 22px}.gscores li{padding:2px 0;color:#d6d4ce}
+.gscores li>*{display:inline}.gscores li b{float:right}.gscores li.you{color:#3ddc84}
+.tywrap{max-width:680px}
+.tytext{background:#232321;border:1px solid #33322f;border-radius:14px;padding:16px;font:17px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8a8882;margin-bottom:10px;user-select:none}
+.tytext .ok{color:#ecebe6}.tytext .bad{color:#1a1a18;background:#ff9d9d;border-radius:2px}.tytext .cur{border-bottom:2px solid #3ddc84}
+.tyin{width:100%;box-sizing:border-box;background:#2a2a28;border:1px solid #3a3a37;border-radius:12px;color:#ecebe7;font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 12px;outline:0;resize:none}
+.tyin:focus{border-color:#55534e}
+.mnlv,.sdpad{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.mngrid{display:grid;gap:2px;user-select:none;-webkit-touch-callout:none}
+.mnc{aspect-ratio:1;border:0;border-radius:4px;background:#3a3936;color:#ecebe7;font:600 14px "Inter",system-ui,sans-serif;padding:0;cursor:pointer;min-width:0}
+.mnc:hover{background:#474642}.mnc.open{background:#1f1e1d;cursor:default}.mnc.hit{background:#a33}
+.mnc.n1{color:#8fb3ff}.mnc.n2{color:#3ddc84}.mnc.n3{color:#ff9d9d}.mnc.n4{color:#b79bff}.mnc.n5{color:#ffcf8a}.mnc.n6{color:#6fd6dc}.mnc.n7,.mnc.n8{color:#ecebe6}
+.sncv{display:block;width:100%;max-width:400px;aspect-ratio:1;border:1px solid #33322f;border-radius:12px;outline:0;touch-action:none}
+.sdgrid{display:grid;grid-template-columns:repeat(9,1fr);max-width:400px;border:2px solid #8a8882;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.sdc{aspect-ratio:1;background:#232321;border:0;border-right:1px solid #33322f;border-bottom:1px solid #33322f;color:#8fd9ae;font:500 18px "Inter",system-ui,sans-serif;padding:0;cursor:pointer;min-width:0}
+.sdc:nth-child(9n){border-right:0}.sdc:nth-child(n+73){border-bottom:0}
+.sdc.br{border-right:2px solid #8a8882}.sdc.bb{border-bottom:2px solid #8a8882}
+.sdc.given{color:#ecebe6;font-weight:600}.sdc.near{background:#2a2a28}.sdc.twin{background:#33402f}.sdc.sel{background:#3d4a40}.sdc.bad{color:#ff8080}
+.sdpad .gbtn{min-width:38px;font-size:15px}
+.wgwrap{max-width:420px}
+.wggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:300px;margin:12px 0}
+.wgc{aspect-ratio:1;display:grid;place-items:center;border:1px solid #3a3a37;border-radius:8px;font:600 22px "Inter",system-ui,sans-serif;font-style:normal;color:#ecebe7}
+.wgc.on{border-color:#8a8882}.wgc.m0{background:#1b1b1a;border-color:#1b1b1a;color:#8a8882}.wgc.m1{background:#ecebe6;border-color:#ecebe6;color:#1a1a18}.wgc.m2{background:#3ddc84;border-color:#3ddc84;color:#0d2a18}
+.wgkb{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.wgrow{display:flex;gap:4px;justify-content:center}
+.wgk{flex:1 1 0;min-width:0;height:44px;border:0;border-radius:6px;background:#3a3936;color:#ecebe7;font:600 13px "Inter",system-ui,sans-serif;padding:0;cursor:pointer}
+.wgk.wide{flex:1.6 1 0;font-size:11.5px}.wgk.m0{background:#1b1b1a;color:#6d6b66}.wgk.m1{background:#ecebe6;color:#1a1a18}.wgk.m2{background:#3ddc84;color:#0d2a18}
+.gtile.c7{background:linear-gradient(150deg,#16271c,#171a17)}.gtile.c8{background:linear-gradient(150deg,#1a1f33,#17181d)}.gtile.c9{background:linear-gradient(150deg,#2a2418,#1b1a17)}
+.snwrap .gover,.mnwrap .gover,.sdwrap .gover{max-width:400px;box-sizing:border-box}
+.gsec{grid-column:1/-1;margin:10px 0 -4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a19f99}.gsec:first-child{margin-top:0}
+@media (max-width:760px){.bgrow{height:120px}.tytext{font-size:15px}.tbboard.mancala{grid-template-columns:46px 1fr 46px;gap:5px;padding:6px}.mnmid{gap:5px}.mnpit b{font-size:15px}}
 /* ===== LLM · minimal theme =====
    Flat warm-dark greys, no glow, no glass, thin lines, and no accent colour: off-white does that job. Lots of empty space. */
 :root{--c-bg:#262624;--c-side:#1f1e1d;--c-line:#34332f;--c-line2:#3f3e3a;--c-text:#ecebe6;--c-muted:#a3a199;--c-input:#30302e;--c-user:#1a1918;--c-hover:#2c2b29;--gold:#ecebe6}
@@ -3402,11 +3497,28 @@ const novaGraphs = {store: new Map(), n: 0};
     {id: "cards", name: "LLM Cards", icon: "🪐", cls: "c4", sub: () => "UNO-style · 2 to 4 friends", start: root => startNovaCards(root)},
     {id: "wordbomb", name: "Word Bomb", icon: "💣", cls: "c5", sub: () => "Type fast · 1 to 8 friends", start: root => startWordBomb(root)},
     {id: "lineup", name: "The Lineup", icon: "🕵️", cls: "c6", sub: () => "Guess their person · 2 players", start: startLineup},
+    {sec: "Play a friend"},
+    {id: "checkers", name: "Checkers", icon: "⛀", cls: "c1", sub: () => "Jump and capture · 2 players", start: root => tbGame(root, CHECKERS)},
+    {id: "four", name: "Four in a Row", icon: "🟢", cls: "c7", sub: () => "Drop and connect · 2 players", start: root => tbGame(root, FOUR)},
+    {id: "gomoku", name: "Five in a Row", icon: "⚪", cls: "c8", sub: () => "Big board, five to win · 2 players", start: root => tbGame(root, GOMOKU)},
+    {id: "dots", name: "Dots and Boxes", icon: "🔲", cls: "c4", sub: () => "Close the most boxes · 2 players", start: root => tbGame(root, DOTS)},
+    {id: "mancala", name: "Mancala", icon: "🫘", cls: "c6", sub: () => "Stones and pits · 2 players", start: root => tbGame(root, MANCALA)},
+    {id: "backgammon", name: "Backgammon", icon: "🎲", cls: "c9", sub: () => "Dice and strategy · 2 players", start: root => tbGame(root, BACKGAMMON)},
+    {sec: "Play the AI"},
+    {id: "trivia", name: "Trivia Duel", icon: "🧠", cls: "c8", sub: () => "Any topic · questions by the AI · 2 players", start: startTrivia},
+    {id: "twenty", name: "20 Questions", icon: "❓", cls: "c4", sub: () => "Guess its thing, or stump it", start: startTwenty},
+    {sec: "On your own"},
+    {id: "wordguess", name: "Word Guess", icon: "🔤", cls: "c7", sub: () => "A new five-letter word every day", start: startWordGuess},
+    {id: "typing", name: "Typing Race", icon: "⌨️", cls: "c9", sub: () => { const b = store.get("nova-typing-best", 0); return b ? `Best ${b} words a minute` : "How fast can you type?"; }, start: startTyping},
+    {id: "sudoku", name: "Sudoku", icon: "9️⃣", cls: "c8", sub: () => "Easy, medium or hard", start: startSudoku},
+    {id: "mines", name: "Mines", icon: "💥", cls: "c6", sub: () => "Clear the grid", start: startMines},
+    {id: "snake", name: "Snake", icon: "🐍", cls: "c7", sub: () => { const b = store.get("nova-snake-best", 0); return b ? `Best ${b}` : "Eat, grow, don't crash"; }, start: startSnake},
   ];
   function showHub() {
     stopGame();
     back.hidden = true; title.textContent = "Games"; area.hidden = true; area.innerHTML = ""; tiles.hidden = false; tiles.innerHTML = "";
     for (const g of GAMES) {
+      if (g.sec) { tiles.appendChild(h("div", "gsec", g.sec)); continue; }
       const t = h("button", "gtile " + g.cls);
       t.type = "button";
       t.innerHTML = '<span class="gic"></span><b></b><small></small>';
@@ -3416,6 +3528,679 @@ const novaGraphs = {store: new Map(), n: 0};
     }
   }
   back.onclick = showHub;
+
+  /* ===== More two-player games: checkers, four in a row, five in a row, dots and boxes, mancala, backgammon =====
+     They all share one set of screens (tbGame): make or join a room, see whose turn it is, rematch. Each game only supplies its
+     starting position and how to draw the board. Seat 0 moves first and plays the off-white pieces; seat 1 plays green. */
+  function roomLobby(root, saveKey, rules, go, extra = "") {
+    const saved = store.get(saveKey, null);
+    root.innerHTML = '<div class="chlobby"><div class="chcard"><b>Start a game</b><p>Get a room code and send it to a friend. They join from their own device.</p>' + extra + '<button type="button" class="gbtn gold rlnew">Create room</button></div>' +
+      '<div class="chcard"><b>Join a game</b><p>Type the code your friend gave you.</p><div class="chjoin"><input maxlength="6" placeholder="ROOM CODE" aria-label="Room code" autocapitalize="characters"><button type="button" class="gbtn gold">Join</button></div></div>' +
+      (saved ? `<button type="button" class="chrejoin">Rejoin room ${escH(saved)}</button>` : "") + '<p class="cherr" role="alert"></p><p class="ghint" style="grid-column:1/-1"></p></div>';
+    root.querySelector(".ghint").textContent = rules;
+    const err = root.querySelector(".cherr"), inp = root.querySelector(".chjoin input"), mk = root.querySelector(".rlnew");
+    const run = async (action, code) => {
+      err.textContent = ""; mk.disabled = true;
+      try { await go(action, code); }
+      catch (e) { if (!handleAuthError(e)) err.textContent = e.message; if (e.status === 404) store.set(saveKey, null); }
+      if (mk.isConnected) mk.disabled = false;
+    };
+    mk.onclick = () => run("create");
+    root.querySelector(".chjoin button").onclick = () => { const c = inp.value.trim().toUpperCase(); if (c.length >= 4) run("join", c); else err.textContent = "Room codes have 5 letters and numbers."; };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") root.querySelector(".chjoin button").click(); });
+    inp.addEventListener("input", () => { inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+    const rj = root.querySelector(".chrejoin"); if (rj) rj.onclick = () => run("join", saved);
+  }
+  const roomTop = code => '<div class="lutop"><div class="lucode"><small>Room</small><b>' + escH(code) + '</b><button type="button" class="gbtn copy">Copy</button></div><div class="luvs"></div><div class="lustatus" aria-live="polite"></div></div>';
+  const wireCopy = (root, code) => { root.querySelector(".copy").onclick = e => { navigator.clipboard?.writeText(code).then(() => { e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1200); }, () => {}); }; };
+
+  function tbGame(root, G) {
+    const SK = "nova-tb-" + G.type;
+    let room = null, poll = 0, stopped = false, busy = false, lastKey = "", ui = {};
+    const post = body => api("/api/games", {method: "POST", body: JSON.stringify({game: "tb", type: G.type, ...body})});
+    const lobby = () => { clearInterval(poll); room = null; roomLobby(root, SK, G.rules, async (action, code) => enter((await post({action, code})).room)); };
+    function enter(r) {
+      store.set(SK, r.code); lastKey = ""; ui = {};
+      root.innerHTML = '<div class="tbwrap">' + roomTop(r.code) + '<div class="tbinfo"></div><div class="tbboard"></div><div class="luacts"></div></div>';
+      wireCopy(root, r.code);
+      sync(r);
+      clearInterval(poll); poll = setInterval(refresh, 2000);
+    }
+    async function refresh() {
+      if (stopped || document.hidden || view.hidden || !room || busy || !IDLE.ok()) return;
+      try { const d = await api("/api/games?code=" + room.code); IDLE.seen(d.room.updated); sync(d.room); }
+      catch (e) { if (e.status === 404) { clearInterval(poll); store.set(SK, null); status("This room expired. Go back and start a new one."); } }
+    }
+    const status = t => { const el = root.querySelector(".lustatus"); if (el) el.textContent = t; };
+    async function act(body) {
+      if (busy) return; busy = true;
+      try { sync((await post({...body, code: room.code})).room); }
+      catch (e) { if (!handleAuthError(e)) { if (e.data?.room) { lastKey = ""; ui = {}; sync(e.data.room); } status(e.message); } }
+      busy = false;
+    }
+    function sync(r) {
+      if (room && (r.game !== room.game || r.seq !== room.seq)) ui = {};
+      room = r;
+      const key = JSON.stringify([r.status, r.turn, r.seq, r.players, r.rematch, r.game]);
+      if (key === lastKey) return; lastKey = key;
+      paint();
+    }
+    function paint() {
+      const r = room, me = r.me, them = 1 - me, S = r.state || G.init(), playing = r.status === "playing", myTurn = playing && r.turn === me, you = r.players[them] || "your friend";
+      const dot = s => `<i class="tbdot p${s}"></i>`;
+      root.querySelector(".luvs").innerHTML = `${dot(me)}<b>${escH(r.players[me] || "You")}</b> vs ${dot(them)}<b>${escH(r.players[them] || "…")}</b>`;
+      const c = {me, them, myTurn, playing, over: r.status === "over", ui, names: r.players, redraw: paint, say: status,
+        send: (state, turn, end) => act({action: "move", seq: r.seq, state, turn, end})};
+      status(r.status === "waiting" ? "Send your friend the room code. The game starts when they join."
+        : playing ? (myTurn ? (G.prompt && G.prompt(S, c)) || "Your turn." : `${you} is thinking…`)
+        : r.result?.winner === me ? (r.result.resign ? `${you} gave up. You win! 🎉` : "You win! 🎉") : r.result?.winner === them ? (r.result.resign ? "You gave up." : "You lost this one.") : "It's a draw.");
+      const board = root.querySelector(".tbboard"); board.className = "tbboard " + G.type; board.innerHTML = "";
+      const info = root.querySelector(".tbinfo"); info.innerHTML = "";
+      G.draw(board, S, c, info);
+      const acts = root.querySelector(".luacts"); acts.innerHTML = "";
+      const b = (text, fn, cls = "", off = false) => { const x = h("button", "gbtn " + cls, text); x.type = "button"; x.disabled = off; x.onclick = fn; acts.appendChild(x); };
+      if (playing) b("Give up", () => { if (confirm("Give up this game?")) act({action: "resign"}); });
+      if (r.status === "over") b(r.rematch.includes(me) ? "Waiting for them…" : r.rematch.length ? "Accept rematch" : "Rematch", () => act({action: "rematch"}), "gold", r.rematch.includes(me));
+      b("Leave room", () => { store.set(SK, null); clearInterval(poll); lobby(); });
+    }
+    lobby();
+    return {stop() { stopped = true; clearInterval(poll); }};
+  }
+  // how many of the same piece run through one square of a w-by-hh grid, in the best direction
+  function runThrough(b, w, hh, idx) {
+    const v = b[idx], r0 = Math.floor(idx / w), c0 = idx % w; let best = 1;
+    for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+      let n = 1;
+      for (const s of [1, -1]) for (let r = r0 + dr * s, c = c0 + dc * s; r >= 0 && r < hh && c >= 0 && c < w && b[r * w + c] === v; r += dr * s, c += dc * s) n++;
+      best = Math.max(best, n);
+    }
+    return best;
+  }
+  const cellBtn = (cls, label) => { const x = h("button", cls); x.type = "button"; if (label) x.setAttribute("aria-label", label); return x; };
+
+  const FOUR = {type: "four", rules: "Take turns dropping a piece into a column. It falls to the lowest empty spot. The first to line up four in a row (across, up and down, or diagonally) wins.",
+    init: () => ({b: Array(42).fill(0), last: -1}),
+    prompt: () => "Your turn: pick a column.",
+    draw(el, S, c) {
+      for (let i = 0; i < 42; i++) {
+        const col = i % 7, x = cellBtn("f4c" + (S.b[i] ? " p" + (S.b[i] - 1) : "") + (i === S.last ? " last" : ""), "Column " + (col + 1));
+        x.disabled = !c.myTurn || S.b[col] !== 0;
+        x.onclick = () => {
+          let r = 5; while (r >= 0 && S.b[r * 7 + col]) r--;
+          if (r < 0) return;
+          const nb = S.b.slice(), at = r * 7 + col; nb[at] = c.me + 1;
+          c.send({b: nb, last: at}, c.them, runThrough(nb, 7, 6, at) >= 4 ? {winner: c.me} : nb.every(Boolean) ? {winner: null} : undefined);
+        };
+        el.appendChild(x);
+      }
+    }};
+
+  const GOMOKU = {type: "gomoku", rules: "Take turns placing a stone anywhere on the board. The first to get five in a row (across, up and down, or diagonally) wins.",
+    init: () => ({b: Array(225).fill(0), last: -1}),
+    prompt: () => "Your turn: place a stone.",
+    draw(el, S, c) {
+      for (let i = 0; i < 225; i++) {
+        const x = cellBtn("gmc" + (S.b[i] ? " p" + (S.b[i] - 1) : "") + (i === S.last ? " last" : ""), `Row ${Math.floor(i / 15) + 1}, column ${i % 15 + 1}`);
+        x.disabled = !c.myTurn || S.b[i] !== 0;
+        x.onclick = () => { const nb = S.b.slice(); nb[i] = c.me + 1; c.send({b: nb, last: i}, c.them, runThrough(nb, 15, 15, i) >= 5 ? {winner: c.me} : nb.every(Boolean) ? {winner: null} : undefined); };
+        el.appendChild(x);
+      }
+    }};
+
+  // Dots and boxes on a 5 by 5 grid of boxes. hl = the 6 rows of 5 lines going across, vl = the 5 rows of 6 lines going down, o = who owns each box.
+  const DOTS = {type: "dots", rules: "Take turns drawing one line between two dots. Close the fourth side of a box and it's yours, and you go again. When every box is taken, whoever has the most wins.",
+    init: () => ({hl: Array(30).fill(0), vl: Array(30).fill(0), o: Array(25).fill(0), last: ""}),
+    prompt: () => "Your turn: draw a line.",
+    draw(el, S, c, info) {
+      const count = s => S.o.filter(v => v === s + 1).length;
+      info.innerHTML = `<span class="tbscore"><i class="tbdot p${c.me}"></i>You ${count(c.me)}</span><span class="tbscore"><i class="tbdot p${c.them}"></i>${escH(c.names[c.them] || "Them")} ${count(c.them)}</span>`;
+      const play = (kind, i) => {
+        const n = {hl: S.hl.slice(), vl: S.vl.slice(), o: S.o.slice(), last: kind + i};
+        n[kind][i] = c.me + 1;
+        let got = 0;
+        for (let r = 0; r < 5; r++) for (let k = 0; k < 5; k++) if (!n.o[r * 5 + k] && n.hl[r * 5 + k] && n.hl[(r + 1) * 5 + k] && n.vl[r * 6 + k] && n.vl[r * 6 + k + 1]) { n.o[r * 5 + k] = c.me + 1; got++; }
+        const done = n.o.every(Boolean), mine = n.o.filter(v => v === c.me + 1).length;
+        c.send(n, got ? c.me : c.them, done ? {winner: mine > 12 ? c.me : c.them} : undefined);
+      };
+      for (let r = 0; r < 11; r++) for (let k = 0; k < 11; k++) {
+        if (r % 2 === 0 && k % 2 === 0) { el.appendChild(h("i", "dbdot")); continue; }
+        if (r % 2 === 1 && k % 2 === 1) { const o = S.o[(r >> 1) * 5 + (k >> 1)]; el.appendChild(h("i", "dbbox" + (o ? " p" + (o - 1) : ""))); continue; }
+        const kind = r % 2 === 0 ? "hl" : "vl", i = r % 2 === 0 ? (r >> 1) * 5 + (k >> 1) : (r >> 1) * 6 + (k >> 1), v = S[kind][i];
+        const x = cellBtn("dbl " + (kind === "hl" ? "hz" : "vt") + (v ? " on p" + (v - 1) : "") + (S.last === kind + i ? " last" : ""), "Line");
+        x.disabled = !c.myTurn || !!v; x.onclick = () => play(kind, i);
+        el.appendChild(x);
+      }
+    }};
+
+  // Mancala. p[0..5] seat 0's pits, p[6] their store, p[7..12] seat 1's pits, p[13] their store. Stones move counter-clockwise.
+  const MANCALA = {type: "mancala", rules: "Pick one of your pits (the bottom row). Its stones are dropped one by one into the next pits, going round to the right and into your store. Finish in your store and you go again. Finish in an empty pit of your own and you capture the stones across from it. When one side runs out, the most stones wins.",
+    init: () => ({p: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0], last: -1}),
+    prompt: () => "Your turn: pick one of your pits.",
+    draw(el, S, c, info) {
+      const me = c.me, them = c.them, mine = k => me * 7 + k, store = s => s * 7 + 6;
+      const play = from => {
+        const p = S.p.slice(); let n = p[from], j = from; p[from] = 0;
+        while (n) { j = (j + 1) % 14; if (j === store(them)) continue; p[j]++; n--; }
+        let next = them;
+        if (j === store(me)) next = me;
+        else if (Math.floor(j / 7) === me && p[j] === 1 && p[12 - j] > 0) { p[store(me)] += p[12 - j] + 1; p[j] = 0; p[12 - j] = 0; }
+        const side = s => p.slice(s * 7, s * 7 + 6).reduce((a, b) => a + b, 0);
+        let end;
+        if (!side(0) || !side(1)) { for (const s of [0, 1]) { p[store(s)] += side(s); for (let k = 0; k < 6; k++) p[s * 7 + k] = 0; } end = {winner: p[6] === p[13] ? null : p[6] > p[13] ? 0 : 1}; }
+        c.send({p, last: from}, next, end);
+      };
+      const pit = (i, can) => { const x = cellBtn("mnpit p" + Math.floor(i / 7) + (can ? " can" : ""), S.p[i] + " stones"); x.innerHTML = `<b>${S.p[i]}</b>`; x.disabled = !can; if (can) x.onclick = () => play(i); return x; };
+      const st = s => h("div", "mnstore p" + s, `<small>${s === me ? "You" : escH(c.names[s] || "Them")}</small><b>${S.p[store(s)]}</b>`);
+      el.appendChild(st(them));
+      const mid = h("div", "mnmid");
+      for (let k = 5; k >= 0; k--) mid.appendChild(pit(them * 7 + k, false));
+      for (let k = 0; k < 6; k++) mid.appendChild(pit(mine(k), c.myTurn && S.p[mine(k)] > 0));
+      el.appendChild(mid); el.appendChild(st(me));
+    }};
+
+  // Checkers. b holds 64 squares: 0 empty, 1 seat 0's piece, 2 seat 1's, 3 and 4 their kings. Seat 0 starts at the bottom and moves up.
+  const ckOwn = (v, s) => !!v && (v - 1) % 2 === s;
+  function ckMoves(b, s, from, jumpsOnly) {
+    const v = b[from], r = from >> 3, col = from & 7, out = [];
+    for (const dr of v > 2 ? [-1, 1] : [s === 0 ? -1 : 1]) for (const dc of [-1, 1]) {
+      const r1 = r + dr, c1 = col + dc; if (r1 < 0 || r1 > 7 || c1 < 0 || c1 > 7) continue;
+      const t = b[r1 * 8 + c1];
+      if (!t) { if (!jumpsOnly) out.push({from, to: r1 * 8 + c1, cap: -1}); }
+      else if (!ckOwn(t, s)) { const r2 = r + 2 * dr, c2 = col + 2 * dc; if (r2 >= 0 && r2 <= 7 && c2 >= 0 && c2 <= 7 && !b[r2 * 8 + c2]) out.push({from, to: r2 * 8 + c2, cap: r1 * 8 + c1}); }
+    }
+    return out;
+  }
+  function ckAll(b, s) { let all = []; for (let i = 0; i < 64; i++) if (ckOwn(b[i], s)) all = all.concat(ckMoves(b, s, i)); const j = all.filter(m => m.cap >= 0); return j.length ? j : all; }
+  const CHECKERS = {type: "checkers", rules: "Move your pieces diagonally forward onto dark squares. Jump over an enemy piece to take it. If you can jump you have to, and you keep jumping with the same piece while it can. Reach the far side to get a king, which also moves backward. Take every piece, or leave your friend with no moves, to win.",
+    init: () => ({b: Array.from({length: 64}, (_, i) => { const r = i >> 3; return (r + (i & 7)) % 2 === 0 ? 0 : r < 3 ? 2 : r > 4 ? 1 : 0; }), last: []}),
+    prompt: (S, c) => (c.ui.chain != null ? "Keep jumping with the same piece." : ckAll(S.b, c.me).some(m => m.cap >= 0) ? "Your turn: you have to jump." : "Your turn."),
+    draw(el, S, c) {
+      const ui = c.ui, B = ui.b || S.b, me = c.me;
+      const legal = !c.myTurn ? [] : ui.chain != null ? ckMoves(B, me, ui.chain, true) : ckAll(B, me);
+      if (ui.chain != null) ui.sel = ui.chain;
+      const go = m => {
+        const nb = B.slice(), v = nb[m.from]; nb[m.from] = 0; nb[m.to] = v; if (m.cap >= 0) nb[m.cap] = 0;
+        const crowned = v < 3 && (m.to >> 3) === (me === 0 ? 0 : 7); if (crowned) nb[m.to] = v + 2;
+        if (m.cap >= 0 && !crowned && ckMoves(nb, me, m.to, true).length) { ui.b = nb; ui.chain = m.to; ui.sel = m.to; c.say("Keep jumping with the same piece."); c.redraw(); return; }
+        c.send({b: nb, last: [ui.first ?? m.from, m.to]}, c.them, ckAll(nb, c.them).length ? undefined : {winner: me});
+      };
+      for (let d = 0; d < 64; d++) {
+        const i = me === 1 ? 63 - d : d, v = B[i], dark = ((i >> 3) + (i & 7)) % 2 === 1;
+        const canPick = legal.some(m => m.from === i), dest = ui.sel != null && legal.find(m => m.from === ui.sel && m.to === i);
+        const x = cellBtn("cksq" + (dark ? " dk" : "") + (ui.sel === i ? " sel" : "") + (dest ? " dest" : "") + ((S.last || []).includes(i) && !ui.b ? " last" : ""), "Square");
+        if (v) x.innerHTML = `<i class="ckp p${(v - 1) % 2}${v > 2 ? " king" : ""}"></i>`;
+        x.disabled = !(canPick || dest);
+        x.onclick = () => { if (dest) { if (ui.first == null) ui.first = dest.from; go(dest); } else if (canPick && ui.chain == null) { ui.sel = ui.sel === i ? null : i; c.redraw(); } };
+        el.appendChild(x);
+      }
+    }};
+
+  /* Backgammon. pt holds the 24 points: a positive number is that many of seat 0's checkers, negative is seat 1's. Seat 0 travels from point 24
+     down to 1, seat 1 the other way, so everything below is worked out in "pips" (how far a checker still has to go: 1 to 24, 25 = on the bar, 0 = off). */
+  const bgI = (s, pip) => (s ? 24 - pip : pip - 1);
+  function bgMoves(S, s) {
+    const sg = s ? -1 : 1, at = p => Math.max(0, sg * S.pt[bgI(s, p)]), opp = p => Math.max(0, -sg * S.pt[bgI(s, p)]), out = [];
+    const pips = Array.from({length: 24}, (_, k) => k + 1), from = S.bar[s] ? [25] : pips.filter(at), home = !S.bar[s] && !pips.some(p => p > 6 && at(p));
+    for (const d of [...new Set(S.dice)]) for (const p of from) {
+      const t = p - d;
+      if (t >= 1) { if (opp(t) < 2) out.push({from: p, die: d, to: t}); }
+      else if (home && (t === 0 || !pips.some(q => q > p && q <= 6 && at(q)))) out.push({from: p, die: d, to: 0});
+    }
+    return out;
+  }
+  function bgApply(S, s, m) {
+    const n = {...S, pt: S.pt.slice(), bar: S.bar.slice(), off: S.off.slice(), dice: S.dice.slice()}, sg = s ? -1 : 1;
+    if (m.from === 25) n.bar[s]--; else n.pt[bgI(s, m.from)] -= sg;
+    if (m.to === 0) n.off[s]++; else { const j = bgI(s, m.to); if (n.pt[j] === -sg) { n.pt[j] = 0; n.bar[1 - s]++; } n.pt[j] += sg; }
+    n.dice.splice(n.dice.indexOf(m.die), 1);
+    return n;
+  }
+  const BACKGAMMON = {type: "backgammon", rules: "Roll the dice and move your checkers toward your home (the bottom right), one move per die. Doubles give you four moves. You can't land where your friend has two or more checkers. Land on a single checker and it goes to the bar and has to start over. Once all 15 of yours are home, roll to take them off. First to take all 15 off wins.",
+    init: () => { const pt = Array(24).fill(0); pt[23] = 2; pt[12] = 5; pt[7] = 3; pt[5] = 5; pt[0] = -2; pt[11] = -5; pt[16] = -3; pt[18] = -5; return {pt, bar: [0, 0], off: [0, 0], dice: [], roll: [], by: -1, note: ""}; },
+    prompt: S => (S.dice.length ? "Your turn: move a checker." : "Your turn: roll the dice."),
+    draw(el, S, c, info) {
+      const me = c.me, them = c.them, ui = c.ui, moves = c.myTurn && S.dice.length ? bgMoves(S, me) : [];
+      if (S.bar[me] && moves.length) ui.sel = 25;
+      const sel = ui.sel, FACE = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+      const done = n => { if (n.off[me] === 15) return c.send(n, me, {winner: me}); if (!n.dice.length || !bgMoves(n, me).length) { n.note = n.dice.length ? "No more moves, so the turn passed." : ""; n.dice = []; return c.send(n, them); } c.send(n, me); };
+      const go = m => { ui.sel = null; done(bgApply(S, me, m)); };
+      const who = S.by === me ? "You" : escH(c.names[S.by] || "They");
+      info.innerHTML = (S.roll.length ? `<span class="tbscore">${who} rolled <b class="bgdice">${S.roll.map(d => FACE[d]).join(" ")}</b>${S.dice.length ? " · left: " + S.dice.join(", ") : ""}</span>` : "") + (S.note ? `<span class="tbscore">${escH(S.note)}</span>` : "") +
+        `<span class="tbscore"><i class="tbdot p${me}"></i>You off: ${S.off[me]}</span><span class="tbscore"><i class="tbdot p${them}"></i>Them off: ${S.off[them]}</span>`;
+      const stack = (s, n) => Array.from({length: Math.min(n, 5)}, (_, k) => `<i class="bgc p${s}">${k === 4 && n > 5 ? n : ""}</i>`).join("");
+      const point = (pip, top) => {
+        const v = S.pt[bgI(me, pip)], s = v > 0 ? 0 : 1, n = Math.abs(v), can = !S.bar[me] && moves.some(m => m.from === pip), dest = sel != null && moves.find(m => m.from === sel && m.to === pip);
+        const x = cellBtn("bgpt" + (top ? " top" : "") + (pip % 2 ? " alt" : "") + (sel === pip ? " sel" : "") + (dest ? " dest" : "") + (can ? " can" : ""), "Point " + pip);
+        x.innerHTML = stack(s, n); x.disabled = !(can || dest);
+        x.onclick = () => { if (dest) go(dest); else if (can) { ui.sel = sel === pip ? null : pip; c.redraw(); } };
+        return x;
+      };
+      const bar = top => h("div", "bgbar", top ? stack(them, S.bar[them]) : stack(me, S.bar[me]));
+      const row = (pips, top) => { const r = h("div", "bgrow"); pips.slice(0, 6).forEach(p => r.appendChild(point(p, top))); r.appendChild(bar(top)); pips.slice(6).forEach(p => r.appendChild(point(p, top))); return r; };
+      el.appendChild(row([13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], true));
+      el.appendChild(row([12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1], false));
+      const ctl = h("div", "bgctl");
+      if (c.myTurn && !S.dice.length) {
+        const b = h("button", "gbtn gold", "Roll dice"); b.type = "button";
+        b.onclick = () => { const a = 1 + Math.floor(Math.random() * 6), d = 1 + Math.floor(Math.random() * 6), n = {...S, dice: a === d ? [a, a, a, a] : [a, d], roll: [a, d], by: me, note: ""};
+          if (!bgMoves(n, me).length) { n.dice = []; n.note = "No move was possible, so the turn passed."; c.send(n, them); } else c.send(n, me); };
+        ctl.appendChild(b);
+      }
+      const off = sel != null && moves.filter(m => m.from === sel && m.to === 0).sort((a, b) => a.die - b.die)[0];
+      if (off) { const b = h("button", "gbtn gold", "Take it off the board"); b.type = "button"; b.onclick = () => go(off); ctl.appendChild(b); }
+      if (S.bar[me] && c.myTurn && S.dice.length) ctl.appendChild(h("span", "tbscore", "You have a checker on the bar. It has to come back in first: pick a lit point in the top right."));
+      el.appendChild(ctl);
+    }};
+
+  /* ===== Trivia Duel: the AI writes 8 questions on any topic and two players race through them ===== */
+  function startTrivia(root) {
+    const SK = "nova-trivia-room";
+    let room = null, poll = 0, stopped = false, busy = false, lastKey = "", showing = -1; // showing = a question I just answered and am still looking at
+    const post = body => api("/api/games", {method: "POST", body: JSON.stringify({game: "trivia", ...body})});
+    function lobby() {
+      clearInterval(poll); room = null;
+      roomLobby(root, SK, "The AI writes 8 questions about whatever topic you pick. You both answer all of them on your own device. Most right answers wins.",
+        async (action, code) => { const t = root.querySelector(".trtopic"); if (action === "create") root.querySelector(".cherr").textContent = "Writing the questions…"; enter((await post({action, code, topic: t ? t.value : ""})).room); },
+        '<input class="trtopic" maxlength="80" placeholder="Topic: cell biology, the Cold War, the NBA…" aria-label="Topic">');
+    }
+    function enter(r) {
+      store.set(SK, r.code); lastKey = ""; showing = -1;
+      root.innerHTML = '<div class="tbwrap">' + roomTop(r.code) + '<div class="tbinfo"></div><div class="trbody"></div><div class="luacts"></div></div>';
+      wireCopy(root, r.code);
+      sync(r);
+      clearInterval(poll); poll = setInterval(refresh, 2500);
+    }
+    async function refresh() {
+      if (stopped || document.hidden || view.hidden || !room || busy || !IDLE.ok()) return;
+      try { const d = await api("/api/games?code=" + room.code); IDLE.seen(d.room.updated); sync(d.room); }
+      catch (e) { if (e.status === 404) { clearInterval(poll); store.set(SK, null); status("This room expired. Go back and start a new one."); } }
+    }
+    const status = t => { const el = root.querySelector(".lustatus"); if (el) el.textContent = t; };
+    async function act(body) {
+      if (busy) return null; busy = true; let ok = null;
+      try { ok = (await post({...body, code: room.code})).room; sync(ok); }
+      catch (e) { if (!handleAuthError(e)) { if (e.data?.room) sync(e.data.room); status(e.message); } }
+      busy = false; return ok;
+    }
+    function sync(r) {
+      if (room && r.game !== room.game) showing = -1;
+      room = r;
+      const key = JSON.stringify([r.status, r.progress, r.players, r.rematch, r.game, showing]);
+      if (key === lastKey) return; lastKey = key;
+      paint();
+    }
+    function paint() {
+      const r = room, me = r.me, them = 1 - me, you = r.players[them] || "your friend", mine = r.progress[me], body = root.querySelector(".trbody");
+      root.querySelector(".luvs").innerHTML = `<b>${escH(r.players[me] || "You")}</b> vs <b>${escH(r.players[them] || "…")}</b>`;
+      root.querySelector(".tbinfo").innerHTML = `<span class="tbscore">Topic: <b>${escH(r.topic)}</b></span>` + (r.status === "waiting" ? "" : `<span class="tbscore">You ${r.score[me]} right (${mine}/${r.total})</span><span class="tbscore">${escH(you)} ${r.status === "over" ? r.score[them] + " right" : r.progress[them] + "/" + r.total + " answered"}</span>`);
+      const over = r.status === "over";
+      status(r.status === "waiting" ? "Send your friend the room code. The questions are ready when they join."
+        : over ? (r.score[me] > r.score[them] ? "You win! 🎉" : r.score[me] < r.score[them] ? `${you} wins this one.` : "It's a tie.")
+        : mine >= r.total && showing < 0 ? `You're done. Waiting for ${you} to finish…` : "Pick the right answer.");
+      body.innerHTML = "";
+      const card = (k, q) => {
+        const answered = q.a !== undefined, el = h("div", "trcard", `<small>Question ${k + 1} of ${r.total}</small><p></p><div class="trch"></div>`);
+        el.querySelector("p").textContent = q.q;
+        q.c.forEach((text, j) => {
+          const b = h("button", "trbtn" + (answered ? (j === q.a ? " right" : j === q.mine ? " wrong" : "") : "")); b.type = "button"; b.textContent = text; b.disabled = answered;
+          if (answered && over && q.theirs === j) b.insertAdjacentHTML("beforeend", `<i>${escH(you)}</i>`);
+          if (!answered) b.onclick = async () => { showing = k; if (!(await act({action: "answer", index: k, choice: j}))) { showing = -1; lastKey = ""; sync(room); } };
+          el.querySelector(".trch").appendChild(b);
+        });
+        return el;
+      };
+      if (r.status === "playing") {
+        if (showing >= 0 && r.q[showing]?.a !== undefined) {
+          body.appendChild(card(showing, r.q[showing]));
+          const nx = h("button", "gbtn gold", showing + 1 >= r.total ? "Finish" : "Next question"); nx.type = "button"; nx.onclick = () => { showing = -1; lastKey = ""; sync(room); };
+          body.appendChild(nx);
+        } else if (mine < r.total && r.q[mine]) body.appendChild(card(mine, r.q[mine]));
+      }
+      if (over) r.q.forEach((q, k) => body.appendChild(card(k, q)));
+      const acts = root.querySelector(".luacts"); acts.innerHTML = "";
+      const b = (text, fn, cls = "", off = false) => { const x = h("button", "gbtn " + cls, text); x.type = "button"; x.disabled = off; x.onclick = fn; acts.appendChild(x); };
+      if (over) b(r.rematch.includes(me) ? "Waiting for them…" : r.rematch.length ? "Accept: new questions" : "Play again, new questions", () => { status("Writing new questions…"); act({action: "rematch"}); }, "gold", r.rematch.includes(me));
+      b("Leave room", () => { store.set(SK, null); clearInterval(poll); lobby(); });
+    }
+    lobby();
+    return {stop() { stopped = true; clearInterval(poll); }};
+  }
+
+  /* ===== 20 Questions against the AI ===== */
+  function startTwenty(root) {
+    let g = null, busy = false, stopped = false, note = "";
+    const post = body => api("/api/games", {method: "POST", body: JSON.stringify({game: "twenty", ...body})});
+    async function act(body) {
+      if (busy) return; busy = true; note = ""; paint();
+      try { const d = await post(body); g = d.game; note = d.note || ""; }
+      catch (e) { if (!handleAuthError(e)) { note = e.message; if (e.data && "game" in e.data) g = e.data.game; } }
+      busy = false; if (!stopped) paint();
+    }
+    function paint() {
+      if (!g) {
+        root.innerHTML = '<div class="chlobby"><div class="chcard"><b>You ask</b><p>The AI thinks of something. You get 20 yes or no questions to work out what it is.</p><button type="button" class="gbtn gold" data-m="ask">Start</button></div>' +
+          '<div class="chcard"><b>The AI asks</b><p>You think of something (an object, animal, place or food). The AI gets 20 questions to guess it.</p><button type="button" class="gbtn gold" data-m="guess">Start</button></div><p class="cherr" role="alert"></p></div>';
+        root.querySelector(".cherr").textContent = busy ? "Getting ready…" : note;
+        root.querySelectorAll("[data-m]").forEach(b => { b.disabled = busy; b.onclick = () => act({action: "start", mode: b.dataset.m}); });
+        return;
+      }
+      const ask = g.mode === "ask", n = g.log.length;
+      const head = g.done ? (ask ? (g.won ? `You got it in ${n} question${n === 1 ? "" : "s"}! 🎉 It was ${g.secret}.` : `Out of luck. It was ${g.secret}.`) : (g.won ? "You stumped the AI. You win! 🎉" : `The AI got it in ${n} question${n === 1 ? "" : "s"}.`))
+        : ask ? `I'm thinking of something. ${g.left} question${g.left === 1 ? "" : "s"} left.` : `Question ${n + 1} of 20`;
+      root.innerHTML = '<div class="tqwrap"><div class="lustatus"></div><ol class="tqlog"></ol><div class="tqnow"></div><p class="cherr" role="alert"></p><div class="luacts"></div></div>';
+      root.querySelector(".lustatus").textContent = head;
+      root.querySelector(".tqlog").innerHTML = g.log.map(e => `<li>${escH(e.q)} <span class="${/^Yes/.test(e.a) ? "y" : e.a === "No" ? "n" : ""}">${escH(e.a)}</span></li>`).join("");
+      root.querySelector(".cherr").textContent = busy ? "Thinking…" : note;
+      const now = root.querySelector(".tqnow"), acts = root.querySelector(".luacts");
+      const b = (where, text, fn, cls = "") => { const x = h("button", "gbtn " + cls, text); x.type = "button"; x.disabled = busy; x.onclick = fn; where.appendChild(x); return x; };
+      if (!g.done && ask) {
+        now.innerHTML = '<div class="chjoin tqask"><input maxlength="160" placeholder="Is it alive? Is it bigger than a car? Is it a…" aria-label="Your question"></div>';
+        const inp = now.querySelector("input"), send = () => { const t = inp.value.trim(); if (t) act({action: "ask", text: t}); };
+        inp.disabled = busy; inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+        b(now.querySelector(".tqask"), "Ask", send, "gold");
+        if (!busy) inp.focus();
+      } else if (!g.done && g.pending) {
+        now.innerHTML = '<p class="tqq"></p><div class="luacts"></div>'; now.querySelector(".tqq").textContent = g.pending;
+        const row = now.querySelector(".luacts");
+        [["yes", "Yes"], ["no", "No"], ["sort", "Sort of"], ["unsure", "Not sure"]].forEach(([k, t]) => b(row, t, () => act({action: "reply", answer: k})));
+        b(row, "Yes, that's it!", () => act({action: "reply", answer: "correct"}), "gold");
+      }
+      if (g.done) b(acts, "Play again", () => { g = null; note = ""; paint(); }, "gold");
+      else { b(acts, ask ? "Give up and show me" : "It can't guess it", () => act({action: "giveup"})); b(acts, "Start over", () => { g = null; note = ""; paint(); }); }
+      const log = root.querySelector(".tqlog"); log.scrollTop = log.scrollHeight;
+    }
+    root.innerHTML = '<p class="ghint">Loading…</p>';
+    post({action: "get"}).then(d => { g = d.game && !d.game.done ? d.game : null; if (!stopped) paint(); }, e => { if (!handleAuthError(e)) { note = e.message; paint(); } });
+    return {stop() { stopped = true; }};
+  }
+
+  /* ===== High score lists for the one-player games ===== */
+  function scoreBoard(el, board, unit, score) {
+    const fmt = unit === "time" ? s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : s => s + " " + unit;
+    el.innerHTML = '<b>Top players</b><ol></ol>';
+    api("/api/games", {method: "POST", body: JSON.stringify({game: "scores", board, action: score ? "submit" : "top", score})}).then(d => {
+      el.querySelector("ol").innerHTML = d.top.length ? d.top.map(r => `<li class="${r.you ? "you" : ""}"><span>${escH(r.name)}</span><b>${fmt(r.score)}</b></li>`).join("") : "<li><span>Nobody yet. Be the first.</span></li>";
+    }, () => { el.querySelector("ol").innerHTML = "<li><span>Couldn't load the scores.</span></li>"; });
+  }
+  const mmss2 = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+
+  /* ===== Typing race ===== */
+  function startTyping(root) {
+    const TEXTS = [
+      "The fastest way to finish your homework is to start it. Put your phone in another room, pick the hardest problem first, and give it ten honest minutes before you decide that it is impossible.",
+      "A good study break is short and has a clear end. Stand up, drink some water, look out of a window for a minute, and then come back before the couch convinces you to stay for an hour.",
+      "Light from the Sun takes about eight minutes to reach the Earth, so when you look up on a clear afternoon you are really seeing the Sun the way it was a little while ago.",
+      "Every cell in your body carries the same set of instructions, yet a nerve cell and a muscle cell look nothing alike, because each one only reads the pages that it needs.",
+      "When you divide a pizza among more friends, each slice gets smaller, which is exactly why one eighth is less than one quarter even though eight is bigger than four.",
+      "Rivers rarely run in straight lines. Water moves faster on the outside of a bend, slowly carving the bank away, while sand settles on the quiet inside and builds a new shore.",
+      "Practice does not make perfect, it makes permanent. If you repeat a mistake a hundred times you will become very good at that mistake, so slow down and get it right first.",
+      "Nobody remembers everything they read once. Close the book, try to explain the idea out loud in your own words, and the parts you stumble over are the parts to read again.",
+    ];
+    let text = "", t0 = 0, timer = 0, done = false, last = -1;
+    root.innerHTML = '<div class="tywrap"><div class="g48top"><div class="g48s"><small>Speed</small><b class="wpm">0</b></div><div class="g48s"><small>Accuracy</small><b class="acc">100%</b></div><div class="g48s"><small>Best</small><b class="best">0</b></div><button type="button" class="gbtn gnew">New text</button></div>' +
+      '<div class="tytext" aria-hidden="true"></div><textarea class="tyin" rows="2" placeholder="Start typing here. The clock starts with your first letter." aria-label="Type the text above" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="gover" hidden></div><div class="gscores"></div><p class="ghint">Type the text exactly, with capitals and punctuation. Speed is in words per minute. Scores with at least 90% accuracy go on the list.</p></div>';
+    const out = root.querySelector(".tytext"), inp = root.querySelector(".tyin"), over = root.querySelector(".gover");
+    let errors = 0, prev = "";
+    function stats() {
+      const v = inp.value, mins = Math.max((Date.now() - t0) / 60000, 1 / 600); let ok = 0;
+      for (let i = 0; i < v.length; i++) if (v[i] === text[i]) ok++;
+      const acc = v.length + errors ? Math.round(100 * Math.max(0, v.length - errors) / Math.max(1, v.length)) : 100;
+      return {wpm: t0 ? Math.round(ok / 5 / mins) : 0, acc: Math.max(0, Math.min(100, acc))};
+    }
+    function draw() {
+      const v = inp.value;
+      out.innerHTML = [...text].map((ch, i) => `<span class="${i < v.length ? (v[i] === ch ? "ok" : "bad") : i === v.length ? "cur" : ""}">${escH(ch)}</span>`).join("");
+      const s = stats(); root.querySelector(".wpm").textContent = s.wpm; root.querySelector(".acc").textContent = s.acc + "%";
+      root.querySelector(".best").textContent = store.get("nova-typing-best", 0);
+    }
+    function reset() {
+      let k; do { k = Math.floor(Math.random() * TEXTS.length); } while (k === last); last = k;
+      text = TEXTS[k]; t0 = 0; done = false; errors = 0; prev = ""; clearInterval(timer); inp.value = ""; inp.disabled = false; over.hidden = true; draw(); inp.focus();
+    }
+    inp.addEventListener("input", () => {
+      if (done) return;
+      if (inp.value.length > text.length) inp.value = inp.value.slice(0, text.length);
+      const v = inp.value;
+      if (!t0 && v) { t0 = Date.now(); timer = setInterval(draw, 500); }
+      if (v.length > prev.length) for (let i = prev.length; i < v.length; i++) if (v[i] !== text[i]) errors++; // a wrong key counts even if you fix it
+      prev = v; draw();
+      if (v === text) {
+        done = true; clearInterval(timer); inp.disabled = true;
+        const s = stats(), best = Math.max(store.get("nova-typing-best", 0), s.wpm); store.set("nova-typing-best", best); draw();
+        over.hidden = false; over.innerHTML = `<b>${s.wpm} words per minute</b><span>${s.acc}% accuracy</span><button type="button" class="gbtn gold">Go again</button>`; over.querySelector("button").onclick = reset;
+        scoreBoard(root.querySelector(".gscores"), "typing", "wpm", s.acc >= 90 && s.wpm > 0 ? Math.min(s.wpm, 260) : 0);
+      }
+    });
+    inp.addEventListener("paste", e => e.preventDefault());
+    root.querySelector(".gnew").onclick = reset;
+    scoreBoard(root.querySelector(".gscores"), "typing", "wpm");
+    reset();
+    return {stop() { clearInterval(timer); }};
+  }
+
+  /* ===== Mines: clear the grid without stepping on one ===== */
+  function startMines(root) {
+    const LEVELS = {easy: [9, 9, 10], medium: [12, 12, 22], hard: [16, 16, 40]};
+    let level = store.get("nova-mines-level", "easy"), W, H, N, mine, open, flag, t0, timer = 0, state, flagMode = false;
+    if (!LEVELS[level]) level = "easy";
+    root.innerHTML = '<div class="mnwrap"><div class="g48top"><div class="g48s"><small>Mines left</small><b class="left">0</b></div><div class="g48s"><small>Time</small><b class="time">0:00</b></div><div class="g48s"><small>Best</small><b class="best">-</b></div><button type="button" class="gbtn gflag">🚩 Flag: off</button><button type="button" class="gbtn gnew">New game</button></div>' +
+      '<div class="mnlv"></div><div class="mngrid"></div><div class="gover" hidden></div><div class="gscores"></div><p class="ghint">Tap a square to open it. A number says how many mines touch that square. Right-click (or turn on Flag) to mark a mine. Your first tap is always safe. The list shows the fastest medium boards.</p></div>';
+    const grid = root.querySelector(".mngrid"), over = root.querySelector(".gover"), lv = root.querySelector(".mnlv");
+    const near = i => { const r = Math.floor(i / W), c = i % W, o = []; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const r1 = r + dr, c1 = c + dc; if ((dr || dc) && r1 >= 0 && r1 < H && c1 >= 0 && c1 < W) o.push(r1 * W + c1); } return o; };
+    const count = i => near(i).filter(j => mine[j]).length;
+    const secs = () => (t0 ? Math.floor((Date.now() - t0) / 1000) : 0);
+    function reset() {
+      [W, H, N] = LEVELS[level]; mine = null; open = Array(W * H).fill(false); flag = Array(W * H).fill(false); t0 = 0; state = "play"; clearInterval(timer); over.hidden = true;
+      lv.innerHTML = ""; Object.keys(LEVELS).forEach(k => { const b = h("button", "gbtn" + (k === level ? " gold" : ""), k[0].toUpperCase() + k.slice(1)); b.type = "button"; b.onclick = () => { level = k; store.set("nova-mines-level", k); reset(); }; lv.appendChild(b); });
+      grid.style.gridTemplateColumns = `repeat(${W},1fr)`; grid.style.maxWidth = W * 34 + "px"; draw();
+    }
+    function plant(safe) { const no = new Set([safe, ...near(safe)]), spots = [...Array(W * H).keys()].filter(i => !no.has(i)); mine = Array(W * H).fill(false); for (let k = 0; k < N; k++) mine[spots.splice(Math.floor(Math.random() * spots.length), 1)[0]] = true; }
+    function reveal(i) {
+      if (state !== "play" || open[i] || flag[i]) return;
+      if (!mine) { plant(i); t0 = Date.now(); timer = setInterval(() => { root.querySelector(".time").textContent = mmss2(secs()); }, 1000); }
+      if (mine[i]) { state = "lost"; clearInterval(timer); open[i] = true; draw(i); over.hidden = false; over.innerHTML = '<b>Boom. That was a mine.</b><button type="button" class="gbtn gold">Try again</button>'; over.querySelector("button").onclick = reset; return; }
+      const todo = [i];
+      while (todo.length) { const j = todo.pop(); if (open[j] || flag[j]) continue; open[j] = true; if (!count(j)) todo.push(...near(j)); }
+      if (open.filter(Boolean).length === W * H - N) {
+        state = "won"; clearInterval(timer); const t = Math.max(1, secs()), key = "nova-mines-best-" + level, best = Math.min(store.get(key, 99999), t); store.set(key, best);
+        over.hidden = false; over.innerHTML = `<b>Cleared in ${mmss2(t)}!</b><button type="button" class="gbtn gold">Play again</button>`; over.querySelector("button").onclick = reset;
+        if (level === "medium") scoreBoard(root.querySelector(".gscores"), "mines", "time", t);
+      }
+      draw();
+    }
+    function toggle(i) { if (state !== "play" || open[i]) return; flag[i] = !flag[i]; draw(); }
+    function draw(hit = -1) {
+      grid.innerHTML = "";
+      for (let i = 0; i < W * H; i++) {
+        const shown = open[i] || (state === "lost" && mine && mine[i]), n = shown && mine && !mine[i] ? count(i) : 0;
+        const x = cellBtn("mnc" + (shown ? " open" : "") + (i === hit ? " hit" : "") + (n ? " n" + n : ""), "Square");
+        x.textContent = shown ? (mine && mine[i] ? "✹" : n || "") : flag[i] ? "🚩" : "";
+        x.onclick = () => (flagMode ? toggle(i) : reveal(i));
+        x.oncontextmenu = e => { e.preventDefault(); toggle(i); };
+        grid.appendChild(x);
+      }
+      root.querySelector(".left").textContent = N - flag.filter(Boolean).length;
+      root.querySelector(".time").textContent = mmss2(secs());
+      const b = store.get("nova-mines-best-" + level, 0); root.querySelector(".best").textContent = b ? mmss2(b) : "-";
+    }
+    const fb = root.querySelector(".gflag"); fb.onclick = () => { flagMode = !flagMode; fb.textContent = "🚩 Flag: " + (flagMode ? "on" : "off"); fb.classList.toggle("gold", flagMode); };
+    root.querySelector(".gnew").onclick = reset;
+    scoreBoard(root.querySelector(".gscores"), "mines", "time");
+    reset();
+    return {stop() { clearInterval(timer); }};
+  }
+
+  /* ===== Snake ===== */
+  function startSnake(root) {
+    const N = 20;
+    root.innerHTML = '<div class="snwrap"><div class="g48top"><div class="g48s"><small>Score</small><b class="sc">0</b></div><div class="g48s"><small>Best</small><b class="bs">0</b></div><button type="button" class="gbtn gold gnew">Start</button></div>' +
+      '<canvas class="sncv" width="400" height="400" tabindex="0" aria-label="Snake board. Use the arrow keys or swipe."></canvas><div class="gover" hidden></div><div class="gscores"></div><p class="ghint">Arrow keys or WASD on a computer, swipe on a phone. Eat the green dots to grow. Don’t hit the walls or yourself.</p></div>';
+    const cv = root.querySelector(".sncv"), ctx = cv.getContext("2d"), over = root.querySelector(".gover"), U = cv.width / N;
+    let snake, dir, turns, food, score, timer = 0, alive = false;
+    const place = () => { do { food = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)]; } while (snake.some(s => s[0] === food[0] && s[1] === food[1])); };
+    function draw() {
+      ctx.fillStyle = "#1f1e1d"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#3ddc84"; ctx.beginPath(); ctx.arc((food[0] + .5) * U, (food[1] + .5) * U, U * .34, 0, 7); ctx.fill();
+      snake.forEach((s, i) => { ctx.fillStyle = i ? "#b9b7b0" : "#ecebe6"; ctx.beginPath(); ctx.roundRect(s[0] * U + 1.5, s[1] * U + 1.5, U - 3, U - 3, 5); ctx.fill(); });
+      root.querySelector(".sc").textContent = score; root.querySelector(".bs").textContent = Math.max(store.get("nova-snake-best", 0), score);
+    }
+    function step() {
+      if (turns.length) dir = turns.shift();
+      const head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+      if (head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N || snake.some(s => s[0] === head[0] && s[1] === head[1])) return die();
+      snake.unshift(head);
+      if (head[0] === food[0] && head[1] === food[1]) { score++; if (snake.length === N * N) return die(); place(); if (score % 5 === 0) { clearInterval(timer); timer = setInterval(step, Math.max(60, 130 - score * 2)); } }
+      else snake.pop();
+      draw();
+    }
+    function die() {
+      alive = false; clearInterval(timer);
+      store.set("nova-snake-best", Math.max(store.get("nova-snake-best", 0), score)); draw();
+      over.hidden = false; over.innerHTML = `<b>Game over</b><span>Score ${score}</span><button type="button" class="gbtn gold">Play again</button>`; over.querySelector("button").onclick = reset;
+      scoreBoard(root.querySelector(".gscores"), "snake", "points", score);
+    }
+    function reset() { snake = [[9, 10], [8, 10], [7, 10]]; dir = [1, 0]; turns = []; score = 0; alive = true; over.hidden = true; place(); draw(); clearInterval(timer); timer = setInterval(step, 130); cv.focus(); root.querySelector(".gnew").textContent = "Restart"; }
+    const turn = d => { if (!alive) return; const lastD = turns.length ? turns[turns.length - 1] : dir; if (d[0] === -lastD[0] && d[1] === -lastD[1]) return; if (d[0] === lastD[0] && d[1] === lastD[1]) return; if (turns.length < 3) turns.push(d); };
+    const keys = e => {
+      if (view.hidden || e.target.closest("input,textarea")) return;
+      const d = {ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0], ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1]}[e.key];
+      if (d) { e.preventDefault(); if (!alive && e.key.startsWith("Arrow") && over.hidden) reset(); turn(d); }
+    };
+    document.addEventListener("keydown", keys);
+    let sx = 0, sy = 0;
+    cv.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+    cv.addEventListener("touchmove", e => {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+      turn(Math.abs(dx) > Math.abs(dy) ? [dx < 0 ? -1 : 1, 0] : [0, dy < 0 ? -1 : 1]); sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, {passive: false});
+    root.querySelector(".gnew").onclick = reset;
+    snake = [[9, 10], [8, 10], [7, 10]]; food = [14, 10]; score = 0; draw();
+    scoreBoard(root.querySelector(".gscores"), "snake", "points");
+    return {stop() { clearInterval(timer); document.removeEventListener("keydown", keys); }};
+  }
+
+  /* ===== Sudoku ===== */
+  function startSudoku(root) {
+    const HOLES = {easy: 38, medium: 46, hard: 52};
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const fits = (g, i, v) => { const r = Math.floor(i / 9), c = i % 9, br = r - r % 3, bc = c - c % 3; for (let k = 0; k < 9; k++) if (g[r * 9 + k] === v || g[k * 9 + c] === v || g[(br + Math.floor(k / 3)) * 9 + bc + k % 3] === v) return false; return true; };
+    function solutions(g, limit) { // counts the ways to finish a grid, stopping at limit
+      let best = -1, opts = null;
+      for (let i = 0; i < 81; i++) if (!g[i]) { const o = []; for (let v = 1; v <= 9; v++) if (fits(g, i, v)) o.push(v); if (!o.length) return 0; if (!opts || o.length < opts.length) { best = i; opts = o; if (o.length === 1) break; } }
+      if (best < 0) return 1;
+      let n = 0;
+      for (const v of opts) { g[best] = v; n += solutions(g, limit - n); if (n >= limit) break; }
+      g[best] = 0; return n;
+    }
+    function make(holes) {
+      const line = () => shuffle([0, 1, 2]).flatMap(b => shuffle([0, 1, 2]).map(k => b * 3 + k)), rows = line(), cols = line(), nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      const sol = Array.from({length: 81}, (_, i) => nums[(3 * (rows[Math.floor(i / 9)] % 3) + Math.floor(rows[Math.floor(i / 9)] / 3) + cols[i % 9]) % 9]);
+      const puz = sol.slice(); let cut = 0;
+      for (const i of shuffle([...Array(81).keys()])) { if (cut >= holes) break; const v = puz[i]; puz[i] = 0; if (solutions(puz.slice(), 2) === 1) cut++; else puz[i] = v; }
+      return {sol, puz};
+    }
+    let level = store.get("nova-sudoku-level", "easy"), sol, given, cur, sel = -1, t0, timer = 0, wrong, done;
+    if (!HOLES[level]) level = "easy";
+    root.innerHTML = '<div class="sdwrap"><div class="g48top"><div class="g48s"><small>Time</small><b class="time">0:00</b></div><div class="g48s"><small>Mistakes</small><b class="miss">0</b></div><button type="button" class="gbtn gnew">New puzzle</button></div><div class="mnlv"></div><div class="sdgrid"></div><div class="sdpad"></div><div class="gover" hidden></div><p class="ghint">Fill the grid so every row, column and 3 by 3 box has the numbers 1 to 9 once each. Tap a square, then a number. On a computer you can also type the number. Wrong numbers show in red.</p></div>';
+    const grid = root.querySelector(".sdgrid"), pad = root.querySelector(".sdpad"), over = root.querySelector(".gover"), lv = root.querySelector(".mnlv");
+    const secs = () => Math.floor((Date.now() - t0) / 1000);
+    function reset() {
+      const p = make(HOLES[level]); sol = p.sol; given = p.puz.map(Boolean); cur = p.puz.slice(); sel = -1; wrong = 0; done = false; t0 = Date.now(); over.hidden = true;
+      clearInterval(timer); timer = setInterval(() => { root.querySelector(".time").textContent = mmss2(secs()); }, 1000);
+      lv.innerHTML = ""; Object.keys(HOLES).forEach(k => { const b = h("button", "gbtn" + (k === level ? " gold" : ""), k[0].toUpperCase() + k.slice(1)); b.type = "button"; b.onclick = () => { level = k; store.set("nova-sudoku-level", k); reset(); }; lv.appendChild(b); });
+      draw();
+    }
+    function put(v) {
+      if (done || sel < 0 || given[sel]) return;
+      if (v && v !== sol[sel] && cur[sel] !== v) wrong++;
+      cur[sel] = v; draw();
+      if (cur.every((x, i) => x === sol[i])) { done = true; clearInterval(timer); over.hidden = false; over.innerHTML = `<b>Solved in ${mmss2(secs())}!</b><span>${wrong} mistake${wrong === 1 ? "" : "s"}</span><button type="button" class="gbtn gold">New puzzle</button>`; over.querySelector("button").onclick = reset; }
+    }
+    function draw() {
+      grid.innerHTML = "";
+      const sv = sel >= 0 ? cur[sel] : 0;
+      for (let i = 0; i < 81; i++) {
+        const r = Math.floor(i / 9), c = i % 9, same = sel >= 0 && (Math.floor(sel / 9) === r || sel % 9 === c || (Math.floor(Math.floor(sel / 9) / 3) === Math.floor(r / 3) && Math.floor(sel % 9 / 3) === Math.floor(c / 3)));
+        const x = cellBtn("sdc" + (given[i] ? " given" : "") + (i === sel ? " sel" : same ? " near" : "") + (cur[i] && cur[i] !== sol[i] ? " bad" : "") + (sv && cur[i] === sv && i !== sel ? " twin" : "") + (c % 3 === 2 && c < 8 ? " br" : "") + (r % 3 === 2 && r < 8 ? " bb" : ""), `Row ${r + 1}, column ${c + 1}`);
+        x.textContent = cur[i] || ""; x.onclick = () => { sel = i; draw(); };
+        grid.appendChild(x);
+      }
+      pad.innerHTML = "";
+      for (let v = 1; v <= 9; v++) { const b = h("button", "gbtn", String(v)); b.type = "button"; b.disabled = cur.filter(x => x === v).length >= 9 && cur.every((x, i) => x !== v || sol[i] === v); b.onclick = () => put(v); pad.appendChild(b); }
+      const e = h("button", "gbtn", "Erase"); e.type = "button"; e.onclick = () => put(0); pad.appendChild(e);
+      root.querySelector(".miss").textContent = wrong;
+    }
+    const keys = e => {
+      if (view.hidden || e.target.closest("input,textarea") || sel < 0) return;
+      if (/^[1-9]$/.test(e.key)) put(Number(e.key));
+      else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") put(0);
+      else { const d = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9}[e.key]; if (!d) return; const n = sel + d; if (n >= 0 && n < 81 && (Math.abs(d) === 9 || Math.floor(n / 9) === Math.floor(sel / 9))) { sel = n; draw(); } }
+      e.preventDefault();
+    };
+    document.addEventListener("keydown", keys);
+    root.querySelector(".gnew").onclick = reset;
+    reset();
+    return {stop() { clearInterval(timer); document.removeEventListener("keydown", keys); }};
+  }
+
+  /* ===== Word Guess: find the hidden five-letter word in six tries. One new word a day, then as many practice words as you like. ===== */
+  function startWordGuess(root) {
+    const WORDS = ("about above actor admit adult after again agent agree ahead alarm album alert alive allow alone along alter among anger angle angry apart apple apply arena argue arise armor array aside asset avoid awake award aware badly baker basic beach began begin being below bench birth black blade blame blank blast blend bless blind block blood board boost bound brain brand brave bread break brick brief bring broad broke brown brush build burst buyer cabin cable candy carry catch cause chain chair chalk charm chart chase cheap check chest chief child chose civil claim class clean clear climb clock close cloud coach coast count court cover crack craft crash crazy cream crime cross crowd crown curve cycle daily dance death delay depth dirty doubt dozen draft drama dream dress drink drive eager early earth eight elbow elect empty enemy enjoy enter equal error event every exact exist extra faith false fault favor feast field fifth fight final first flame flash fleet float floor flour focus force frame fresh front frost fruit funny ghost giant given glass globe glory grace grade grain grand grant grape graph grass great green greet group guard guess guest guide habit happy heart heavy hello horse hotel house human humor ideal image index inner input issue joint judge juice knife known label large laser later laugh layer learn least leave legal lemon level light limit local logic loose lucky lunch magic major maker march match maybe mayor metal meter might minor model money month moral motor mount mouse mouth movie music naked nerve never night noise north novel nurse ocean offer often orbit order other ought outer owner paint panel paper party peace phase phone photo piano piece pilot pitch place plain plane plant plate point pound power press price pride prime print prize proof proud prove queen quick quiet quite radio raise range rapid ratio reach react ready refer reply right river robot rough round route royal rural salad scale scene scope score sense serve seven shade shake shape share sharp sheet shelf shell shift shine shirt shock shoot short shown sight since sixty skill sleep slice slide small smart smile smoke snake solid solve sorry sound south space spare speak speed spend spice split sport staff stage stair stand start state steam steel stick still stock stone store storm story strip study stuff style sugar sweet swing table taste teach thank theme there thick thing think third three throw tight tired title today topic total touch tough tower track trade trail train treat trend trial tribe trick truck truly trust truth twice uncle under union unity until upper urban usual value video virus visit vital voice waste watch water wheel where which while white whole whose woman world worry worth would write wrong young youth").split(" ");
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+    let saved = store.get("nova-wordguess", null), word, rows, cur = "", done, daily, msg = "";
+    const pickDaily = () => WORDS[(day * 7919 + 13) % WORDS.length];
+    function begin(isDaily) {
+      daily = isDaily; cur = ""; msg = "";
+      if (daily) { word = pickDaily(); rows = saved && saved.day === day ? saved.rows : []; }
+      else { word = WORDS[Math.floor(Math.random() * WORDS.length)]; rows = []; }
+      done = rows.includes(word) || rows.length >= 6; paint();
+    }
+    // 2 = right letter in the right place, 1 = in the word but somewhere else, 0 = not in the word
+    function marks(guess) {
+      const out = Array(5).fill(0), left = {};
+      for (let i = 0; i < 5; i++) { if (guess[i] === word[i]) out[i] = 2; else left[word[i]] = (left[word[i]] || 0) + 1; }
+      for (let i = 0; i < 5; i++) if (!out[i] && left[guess[i]]) { out[i] = 1; left[guess[i]]--; }
+      return out;
+    }
+    function type(k) {
+      if (done) return;
+      msg = "";
+      if (k === "enter") {
+        if (cur.length < 5) msg = "Words have five letters.";
+        else { rows.push(cur); cur = ""; if (daily) { saved = {day, rows}; store.set("nova-wordguess", saved); }
+          if (rows[rows.length - 1] === word) { done = true; if (daily) { const st = store.get("nova-wordguess-stats", {wins: 0, streak: 0, last: 0}); st.wins++; st.streak = st.last === day - 1 ? st.streak + 1 : 1; st.last = day; store.set("nova-wordguess-stats", st); } }
+          else if (rows.length >= 6) done = true; }
+      } else if (k === "back") cur = cur.slice(0, -1);
+      else if (cur.length < 5) cur += k;
+      paint();
+    }
+    function paint() {
+      const won = rows.includes(word), st = store.get("nova-wordguess-stats", {wins: 0, streak: 0, last: 0}), best = {};
+      rows.forEach(g => marks(g).forEach((m, i) => { best[g[i]] = Math.max(best[g[i]] ?? -1, m); }));
+      let grid = "";
+      for (let r = 0; r < 6; r++) {
+        const g = rows[r], m = g ? marks(g) : null, text = g || (r === rows.length ? cur : "");
+        for (let i = 0; i < 5; i++) grid += `<i class="wgc${m ? " m" + m[i] : text[i] ? " on" : ""}">${escH((text[i] || "").toUpperCase())}</i>`;
+      }
+      const kb = ["qwertyuiop", "asdfghjkl", "+zxcvbnm-"].map(line => '<div class="wgrow">' + [...line].map(k => k === "+" ? '<button type="button" class="wgk wide" data-k="enter">Enter</button>' : k === "-" ? '<button type="button" class="wgk wide" data-k="back" aria-label="Delete">⌫</button>' : `<button type="button" class="wgk${best[k] !== undefined ? " m" + best[k] : ""}" data-k="${k}">${k.toUpperCase()}</button>`).join("") + "</div>").join("");
+      root.innerHTML = `<div class="wgwrap"><div class="lustatus">${done ? (won ? `Got it in ${rows.length}! 🎉` : `The word was ${word.toUpperCase()}.`) : escH(msg) || (daily ? "Today's word" : "Practice word")}</div><div class="wggrid">${grid}</div><div class="wgkb">${kb}</div><div class="luacts"></div>` +
+        `<p class="ghint">Guess the five-letter word in six tries. Green means the letter is in the right place, white means it's in the word but somewhere else, and dark means it isn't in the word. Everyone gets the same word each day.${st.wins ? ` You've solved ${st.wins} daily word${st.wins === 1 ? "" : "s"}; current streak ${st.last >= day - 1 ? st.streak : 0}.` : ""}</p></div>`;
+      root.querySelectorAll(".wgk").forEach(b => b.onclick = () => type(b.dataset.k));
+      const acts = root.querySelector(".luacts");
+      const b = (text, fn, cls = "") => { const x = h("button", "gbtn " + cls, text); x.type = "button"; x.onclick = fn; acts.appendChild(x); };
+      if (done || !daily) b(daily ? "Play a practice word" : "New practice word", () => begin(false), done ? "gold" : "");
+      if (!daily) b("Back to today's word", () => begin(true));
+    }
+    const keys = e => {
+      if (view.hidden || e.target.closest("input,textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Enter") { e.preventDefault(); type("enter"); } else if (e.key === "Backspace") type("back"); else if (/^[a-zA-Z]$/.test(e.key)) type(e.key.toLowerCase());
+    };
+    document.addEventListener("keydown", keys);
+    begin(true);
+    return {stop() { document.removeEventListener("keydown", keys); }};
+  }
 
   /* ===== The Lineup: a two-player guessing game. Both players see the same 24 made-up people; each secretly picks one,
      then they take turns asking yes/no questions (answered by the server) or naming the other player's person. ===== */
