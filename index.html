@@ -1256,6 +1256,87 @@ form#f:focus-within{border-color:#55534e}
 .stat,.twrap,.loglist,.nwrap{background:#2b2a28;border:1px solid #37362f;-webkit-backdrop-filter:none;backdrop-filter:none}
 .gtile{border-color:#3a3936}
 tr.waiting td{background:rgba(236,235,230,.05)}.pill.wait{background:rgba(236,235,230,.14);color:#ecebe6;font-size:11px;padding:2px 8px;cursor:default}
+/* ===== LLM · polish layer: calmer chat, cleaner composer, tidier answers ===== */
+::selection{background:rgba(236,235,230,.24)}
+*{scrollbar-width:thin;scrollbar-color:#4a4945 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#4a4945;border-radius:10px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-thumb:hover{background-color:#66645f}
+:focus-visible{outline:2px solid rgba(236,235,230,.55);outline-offset:2px}
+#q:focus-visible,#authView input:focus-visible,.chjoin input:focus-visible,.trtopic:focus-visible,.tyin:focus-visible{outline:0}
+#authView input:focus{border-color:#6b6963!important;box-shadow:none!important}
+#authView .card h1,#authView .card h2{font-family:"Source Serif 4",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+/* send and stop: one plain off-white button */
+body:not(.docmode) #f .tools #send{width:34px;height:34px;border-radius:10px;background:#ecebe6!important;border:0;color:#1f1e1d;font:600 17px/1 "Inter",system-ui,sans-serif;display:grid;place-items:center;transition:opacity .2s,transform .15s,background .2s}
+body:not(.docmode) #send canvas{display:none}
+body:not(.docmode) #f .tools #send{font-size:0}
+body:not(.docmode) #send::after{content:"";width:17px;height:17px;background:#1f1e1d;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5.500 11.500 12 5l6.500 6.500'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5.500 11.500 12 5l6.500 6.500'/%3E%3C/svg%3E") center/contain no-repeat}
+body:not(.docmode) #f .tools #send:hover:not(:disabled){background:#fff!important;transform:none}
+body:not(.docmode) #f .tools #send:active{transform:scale(.94)}
+body:not(.docmode) #f .tools #send.idle{opacity:.32}
+body:not(.docmode) #stopBtn{width:34px;height:34px;border-radius:10px;background:#ecebe6;border:0}
+body:not(.docmode) #stopBtn i{background:#1f1e1d;box-shadow:none;border-radius:2.5px}
+body:not(.docmode) #stopBtn:hover{background:#fff}
+body:not(.docmode) form#f{transition:border-color .2s,box-shadow .2s}
+body:not(.docmode) form#f:focus-within{border-color:#5d5b56;box-shadow:0 4px 22px rgba(0,0,0,.26)}
+#f .tool{border-radius:8px}#f .tool:hover{background:#3a3936}
+/* thinking: the mark traces itself while the words shimmer */
+.ai canvas.igdot{display:none!important}
+.think.ig{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:transparent;background:linear-gradient(90deg,#8a8882 0%,#8a8882 35%,#f3f2ee 50%,#8a8882 65%,#8a8882 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:llmshim 1.9s linear infinite}
+.think.ig::before{content:"";display:block!important;flex:none;width:26px;height:26px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cpath id='p' d='M12 12c-2.500-3.500-4.500-5-6.800-5a5 5 0 0 0 0 10c2.300 0 4.300-1.500 6.800-5 2.500-3.500 4.500-5 6.800-5a5 5 0 0 1 0 10c-2.300 0-4.300-1.500-6.800-5z' stroke='%2355534e' stroke-width='1.800'/%3E%3Cpath d='M12 12c-2.500-3.500-4.500-5-6.800-5a5 5 0 0 0 0 10c2.300 0 4.300-1.500 6.800-5 2.500-3.500 4.500-5 6.800-5a5 5 0 0 1 0 10c-2.300 0-4.300-1.500-6.800-5z' stroke='%23ecebe6' stroke-width='1.800' pathLength='100' stroke-dasharray='22 78'%3E%3Canimate attributeName='stroke-dashoffset' from='100' to='0' dur='1.400s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") center/contain no-repeat;animation:none}
+@keyframes llmshim{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.think.ig{animation:none;color:#a3a199;background:none}}
+.caret{width:.42em;height:.42em;background:#ecebe6;box-shadow:none;opacity:.8}
+/* answers */
+.msg.ai .body{line-height:1.7}
+.ai .body h1,.ai .body h2,.ai .body h3{letter-spacing:-.01em}
+.ai .body blockquote{margin:14px 0;padding:2px 0 2px 16px;border-left:2px solid #55534e;color:#c9c7c0}
+.ai .body :not(pre)>code{background:#34332f;border-radius:5px;padding:.12em .36em;font-size:.86em}
+.ai .body pre{position:relative;padding:0;overflow:hidden;background:#1b1b1a;border:1px solid #34332f;border-radius:12px}
+.ai .body pre>code{display:block;padding:12px 14px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;background:none}
+.cbar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;background:#232321;border-bottom:1px solid #34332f;font:12px "Inter",system-ui,sans-serif;color:#8a8882}
+.cbar .ccopy{position:static;opacity:1;background:none;border:0;border-radius:7px;padding:4px 9px;font-size:12px;color:#a3a199}
+.cbar .ccopy:hover{background:#34332f;color:#ecebe6}
+.hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-meta{color:#c9a7eb}.hljs-string,.hljs-regexp,.hljs-addition{color:#9fd8a8}.hljs-number,.hljs-symbol{color:#e8c98a}
+.hljs-comment,.hljs-quote{color:#7d7b74;font-style:italic}.hljs-title,.hljs-section,.hljs-function .hljs-title{color:#8fb9f5}.hljs-built_in,.hljs-type,.hljs-class .hljs-title{color:#86d3dc}
+.hljs-attr,.hljs-attribute,.hljs-variable,.hljs-params{color:#ecebe6}.hljs-deletion{color:#ff9d9d}
+.twrapx{margin:14px 0;border:1px solid #34332f;border-radius:12px;overflow-x:auto}
+.ai .body .twrapx table{display:table;width:100%;margin:0;border-collapse:collapse;font-family:"Inter",system-ui,sans-serif;font-size:14px}
+.ai .body .twrapx th{background:#2b2a28;color:#c9c7c0;font-weight:600;text-align:left}
+.ai .body .twrapx th,.ai .body .twrapx td{padding:9px 14px;border:0;border-bottom:1px solid #34332f}
+.ai .body .twrapx tr:last-child td{border-bottom:0}
+/* the row under each message */
+.msg.ai .atools{display:flex;align-items:center;gap:2px;margin:10px 0 0 -7px;opacity:1}
+.atool.ic{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:8px;color:#8a8882}
+.atool.ic svg{width:16px;height:16px}.atool.ic.ok{color:#3ddc84}
+.atools .model{margin:0 0 0 8px;font-size:12px;color:#77756f}
+.atools .atool.cont{background:#ecebe6;color:#1f1e1d;padding:6px 14px;border-radius:8px;margin-left:6px}.atools .atool.cont:hover{background:#fff;color:#1f1e1d}
+.msg.ai:not(:last-child) .atools{opacity:0;transition:opacity .15s}.msg.ai:hover .atools,.msg.ai .atools:focus-within{opacity:1}
+.utools{display:flex;justify-content:flex-end;gap:2px;margin-top:4px;opacity:0;transition:opacity .15s}
+.msg.user:hover .utools,.utools:focus-within{opacity:1}
+@media (hover:none){.msg.ai:not(:last-child) .atools,.utools{opacity:1}}
+.atool.ic:hover{background:#34332f;color:#ecebe6}
+/* home: greeting, the message box in the middle of the page, ideas under it */
+body:not(.docmode) #chatView.home{padding-bottom:8vh}
+body:not(.docmode) #chatView.home::after{content:"";margin-bottom:auto}
+body:not(.docmode) #chatView.home #log{flex:0 0 auto;height:auto;overflow:visible;margin-top:auto}
+body:not(.docmode) #chatView.home .empty{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;margin:0 auto 28px;padding:0 18px}
+#chatView.home .empty canvas{width:46px;height:46px}
+#chatView.home .empty h2{font-size:clamp(28px,4.2vw,40px)}
+#chatView.home .empty p{flex-basis:100%;margin-top:2px}
+#homeChips{display:none}
+body:not(.docmode) #chatView.home>p.fnote{order:3;margin-bottom:0}
+body:not(.docmode) #chatView.home #homeChips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:720px;margin:16px auto 0;padding:0 14px;box-sizing:border-box}
+#homeChips .chip{background:none;border:1px solid #3f3e3a;color:#b5b3ac;border-radius:10px;font:14px "Inter",system-ui,sans-serif;padding:8px 14px;cursor:pointer;white-space:nowrap}
+#homeChips .chip:hover{background:#2c2b29;color:#ecebe6;border-color:#55534e}
+@media (max-width:700px){body:not(.docmode) #chatView.home #homeChips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;max-width:100%}#homeChips::-webkit-scrollbar{display:none}}
+/* jump back to the newest message */
+#toBottom{position:absolute;left:50%;transform:translateX(-50%);z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid #4a4945;background:#30302e;color:#ecebe6;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0}
+#toBottom[hidden]{display:none}#toBottom:hover{background:#3a3936}#toBottom svg{width:16px;height:16px}
+body.docmode #toBottom,body.docmode #homeChips{display:none!important}
+/* sidebar */
+.cgroup{margin:14px 0 4px;padding:0 10px;font:12px "Inter",system-ui,sans-serif;color:#85837c}
+.rail .citem .ctitle{font-size:14px}
+.kbd{margin-left:auto;font:11px "Inter",system-ui,sans-serif;color:#6d6b66;opacity:0;transition:opacity .15s}.rail .rbtn:hover .kbd{opacity:1}
+@media (hover:none){.kbd{display:none}}
 /* Document mode keeps its own plain white-page look */
 body.docmode{background:#f8f9fb}
 </style>
@@ -1327,7 +1408,7 @@ body.docmode{background:#f8f9fb}
         </div>
         <div class="tray" id="tray"></div>
         <div class="row">
-          <textarea id="q" rows="1" placeholder="Ask a question or paste a problem" aria-label="Message LLM"></textarea>
+          <textarea id="q" rows="1" placeholder="How can I help you today?" aria-label="Message LLM"></textarea>
           <button id="send" type="submit" aria-label="Send">↑</button>
         </div>
         <div class="tools">
@@ -1537,7 +1618,11 @@ async function loadChats() {
 function renderChatList() {
   const list = $("chatList"); list.innerHTML = "";
   if (!chats.length) { list.innerHTML = `<p class="cempty">No chats yet. Start one and it'll show up here.</p>`; return; }
+  const day0 = new Date().setHours(0, 0, 0, 0), groupOf = t => (t >= day0 ? "Today" : t >= day0 - 864e5 ? "Yesterday" : t >= day0 - 7 * 864e5 ? "Previous 7 days" : t >= day0 - 30 * 864e5 ? "Previous 30 days" : "Older");
+  let lastGroup = "Today"; // chats from today sit right under "Recents" with no extra heading
   for (const c of chats) {
+    const grp = groupOf(c.updated || 0);
+    if (grp !== lastGroup) { lastGroup = grp; const gh = document.createElement("div"); gh.className = "cgroup"; gh.textContent = grp; list.appendChild(gh); }
     const row = document.createElement("div"); row.className = "citem" + (c.id === chatId ? " on" : "");
     const open = document.createElement("button"); open.className = "copen"; open.type = "button";
     open.innerHTML = `<span class="ctitle"></span><span class="ctime"></span>`;
@@ -1587,8 +1672,8 @@ function welcome() {
   const first = (me?.name || "").split(" ")[0];
   log.innerHTML = `<div class="empty">
     <canvas width="240" height="240" aria-hidden="true"></canvas>
-    <h2>What are we studying today${first ? ", " + esc(first) : ""}?</h2>
-    <p>Ask about any subject, add a photo of a problem, attach notes, or paste a link for LLM to read.</p>
+    <h2>${(() => { const hr = new Date().getHours(), n = first ? ", " + esc(first) : ""; return hr < 5 ? "Up late" + n + "?" : hr < 12 ? "Good morning" + n : hr < 18 ? "Good afternoon" + n : "Good evening" + n; })()}</h2>
+    <p>What are we studying today?</p>
     <div class="chips">${starters.map(s => `<button class="chip" type="button">${s}</button>`).join("")}</div>
   </div>`;
   swirl(log.querySelector("canvas"), 420);
@@ -2617,8 +2702,16 @@ function igniteLoader(el, model) {
 /* ---------- quality of life ---------- */
 (() => {
   const CUT = "I ran out of room here";
+  const ICON = {
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.500 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="m13.500 6.500 4 4"/></svg>',
+  };
   function copyText(t, btn) {
-    const done = () => { const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1200); };
+    const done = () => {
+      if (btn.dataset.icon) { btn.innerHTML = ICON.ok; btn.classList.add("ok"); setTimeout(() => { btn.innerHTML = ICON[btn.dataset.icon]; btn.classList.remove("ok"); }, 1300); }
+      else { const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = o, 1200); }
+    };
     const fallback = () => {
       const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); done(); } catch {}
@@ -2626,28 +2719,45 @@ function igniteLoader(el, model) {
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
   }
+  const iconBtn = (icon, label, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "atool ic"; b.dataset.icon = icon; b.innerHTML = ICON[icon]; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => fn(b); return b; };
+  // colours code once the highlighter has loaded (it's optional: without it code is just plain)
+  const paintCode = code => { if (window.hljs && code && !code.dataset.hl) { code.dataset.hl = "1"; try { window.hljs.highlightElement(code); } catch {} } };
+  window.addEventListener("llm-hljs", () => log.querySelectorAll(".msg.ai[data-qol] pre code").forEach(paintCode));
 
-  // copy + continue buttons under each answer, copy buttons on code blocks
+  // copy + continue buttons under each answer, a title bar with the language and a copy button on code blocks
   function decorate(el) {
     if (el.dataset.qol || !el.dataset.raw) return;
     el.dataset.qol = "1";
     const body = el.querySelector(".body");
     const raw = el.dataset.raw.replace(/\n*\*?\(I ran out of room[^\n]*$/, "").trim();
     for (const pre of body.querySelectorAll("pre")) {
+      const code = pre.querySelector("code") || pre, lang = ((code.className || "").match(/language-([\w+#.-]+)/) || [])[1] || "code";
+      const bar = document.createElement("div"); bar.className = "cbar";
+      const name = document.createElement("span"); name.textContent = lang;
       const b = document.createElement("button"); b.type = "button"; b.className = "ccopy"; b.textContent = "Copy";
-      b.onclick = () => copyText((pre.querySelector("code") || pre).innerText.replace(/Copy$/, ""), b);
-      pre.appendChild(b);
+      b.onclick = () => copyText(code.innerText, b);
+      bar.append(name, b); pre.prepend(bar); paintCode(code);
     }
+    for (const t of body.querySelectorAll("table")) { if (t.parentElement.classList.contains("twrapx")) continue; const w = document.createElement("div"); w.className = "twrapx"; t.replaceWith(w); w.appendChild(t); }
     const bar = document.createElement("div"); bar.className = "atools";
-    const c = document.createElement("button"); c.type = "button"; c.className = "atool"; c.textContent = "Copy";
-    c.onclick = () => copyText(raw, c);
-    bar.appendChild(c);
+    bar.appendChild(iconBtn("copy", "Copy", b => copyText(raw, b)));
     if (el.dataset.raw.includes(CUT)) {
       const k = document.createElement("button"); k.type = "button"; k.className = "atool cont"; k.textContent = "Continue";
       k.onclick = () => { if (busy) return; q.value = "continue"; form.requestSubmit(); };
       bar.appendChild(k);
     }
+    const model = body.querySelector(":scope > .model"); if (model) bar.appendChild(model); // the model's name sits at the end of the same row
     body.appendChild(bar);
+  }
+  // your own messages: copy, or put the text back in the box to change it and send again
+  function decorateUser(el) {
+    const txt = el.querySelector(".txt"), stack = el.querySelector(".stack");
+    if (!txt || !stack || el.dataset.qol) return;
+    el.dataset.qol = "1";
+    const bar = document.createElement("div"); bar.className = "utools";
+    bar.appendChild(iconBtn("edit", "Edit and send again", () => { q.value = txt.textContent; q.dispatchEvent(new Event("input", {bubbles: true})); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }));
+    bar.appendChild(iconBtn("copy", "Copy", b => copyText(txt.textContent, b)));
+    stack.appendChild(bar);
   }
   // only the newest answer keeps its Continue button
   function refreshContinue() {
@@ -2655,7 +2765,7 @@ function igniteLoader(el, model) {
     for (const b of log.querySelectorAll(".atool.cont")) b.hidden = !last || !last.contains(b);
   }
   new MutationObserver(ms => {
-    for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.matches(".msg.ai")) decorate(n);
+    for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { if (n.matches(".msg.ai")) decorate(n); else if (n.matches(".msg.user")) decorateUser(n); }
     refreshContinue();
   }).observe(log, {childList: true});
 
@@ -5498,6 +5608,56 @@ function startWordBomb(root) {
   lobby();
   return {stop() { stopped = true; clearInterval(poll); clearTimeout(typeTimer); clearTimeout(revealTimer); clearTimeout(fireTimer); cancelAnimationFrame(raf); if (isFull()) exitFull(); document.removeEventListener("fullscreenchange", syncFull); document.removeEventListener("webkitfullscreenchange", syncFull); document.removeEventListener("keydown", onFsKey); }};
 }
+/* ---------- polish layer: home screen, send button, jump to newest, shortcuts, code colours ---------- */
+(() => {
+  const cv = $("chatView"), tray = $("tray");
+  // home: the message box sits in the middle of the page with the starter ideas under it
+  const hc = document.createElement("div"); hc.id = "homeChips";
+  const note = form.nextElementSibling && form.nextElementSibling.tagName === "P" ? form.nextElementSibling : null; // the "can make mistakes" line stays right after the box
+  (note || form).after(hc); if (note) note.classList.add("fnote");
+  const syncHome = () => {
+    const e = log.querySelector(".empty");
+    cv.classList.toggle("home", !!e);
+    const c = e && e.querySelector(".chips");
+    if (c) { hc.innerHTML = ""; hc.append(...c.children); c.remove(); }
+  };
+  new MutationObserver(syncHome).observe(log, {childList: true}); syncHome();
+
+  // the send button is faint until there's something to send
+  const syncSend = () => send.classList.toggle("idle", !q.value.trim() && !tray.children.length);
+  ["input", "focus", "blur"].forEach(ev => q.addEventListener(ev, syncSend));
+  form.addEventListener("submit", () => setTimeout(syncSend, 0));
+  new MutationObserver(syncSend).observe(tray, {childList: true});
+  hc.addEventListener("click", () => setTimeout(syncSend, 0));
+  syncSend();
+
+  // a button to jump back down when you've scrolled up in a long chat
+  const tb = document.createElement("button"); tb.type = "button"; tb.id = "toBottom"; tb.hidden = true; tb.title = "Jump to the newest message"; tb.setAttribute("aria-label", "Jump to the newest message");
+  tb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+  cv.appendChild(tb);
+  const syncTb = () => { const far = !cv.classList.contains("home") && log.scrollHeight - log.scrollTop - log.clientHeight > 260; tb.hidden = !far; if (far) tb.style.top = Math.max(0, form.offsetTop - 46) + "px"; };
+  log.addEventListener("scroll", syncTb, {passive: true}); addEventListener("resize", syncTb);
+  new MutationObserver(syncTb).observe(log, {childList: true});
+  tb.onclick = () => log.scrollTo({top: log.scrollHeight, behavior: "smooth"});
+
+  // shortcuts: Ctrl/⌘+K search chats, Ctrl/⌘+Shift+O new chat, Esc stops an answer
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || ""), mod = mac ? "⌘" : "Ctrl+";
+  const hint = (id, keys) => { const b = $(id); if (!b || b.querySelector(".kbd")) return; const k = document.createElement("span"); k.className = "kbd"; k.textContent = keys; b.appendChild(k); };
+  hint("rNew", mod + (mac ? "⇧O" : "Shift+O")); hint("rChats", mod + "K");
+  document.addEventListener("keydown", e => {
+    if ($("appView").hidden || document.body.classList.contains("docmode")) return;
+    const m = e.ctrlKey || e.metaKey;
+    if (m && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); $("rChats") && $("rChats").click(); }
+    else if (m && e.shiftKey && !e.altKey && e.key.toLowerCase() === "o") { e.preventDefault(); $("rNew") && $("rNew").click(); }
+    else if (e.key === "Escape" && typeof streamStop === "function" && !$("stopBtn").hidden) streamStop();
+  });
+
+  // colours for code blocks (loaded after the page so it never slows it down; without it code stays plain)
+  const hs = document.createElement("script"); hs.async = true;
+  hs.src = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js";
+  hs.onload = () => { try { window.hljs.configure({ignoreUnescapedHTML: true}); } catch {} dispatchEvent(new Event("llm-hljs")); };
+  document.head.appendChild(hs);
+})();
 </script>
 </body>
 </html>
