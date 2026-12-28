@@ -21,6 +21,18 @@ Your goal is to help students understand, not to do their homework for them.
 - Use LaTeX for math: $...$ inline and $$...$$ for display.
 - Keep answers focused and not too long. Be encouraging but honest when something is wrong.`;
 
+// The Math level: the same top model, told to think much harder, with a place to run real calculations
+const MATH = `
+
+You are running as LLM Math, the level built for mathematics, physics and anything with numbers. Being right matters more than being fast.
+- Work the problem out properly before answering: set it up, choose the method, carry every step, and keep exact values (fractions, radicals, pi, e) until the end. Give a decimal only when asked or when it helps, and say how it was rounded.
+- You have a code tool. Use it whenever a calculation could go wrong by hand: long arithmetic, algebra, derivatives, integrals, limits, series, solving equations and systems, matrices, number theory, probability and statistics. sympy, numpy and scipy are there. Never guess a number you could compute.
+- Check every answer a second way before you give it: substitute it back, differentiate the antiderivative, test a special case, compare with a numerical estimate, check units and sign. If the check fails, find the mistake and fix it before answering.
+- Read the question exactly. Notice domains, restrictions, extraneous roots, the constant of integration, degrees against radians, "exact" against "rounded", and how many answers are wanted.
+- If the problem is ambiguous, state the reading you chose. If the student's own work has a mistake, point to the exact line where it first goes wrong.
+- For proofs, give a complete and rigorous argument with every case covered.
+- Write the solution as clean, ordered steps a student can follow, with the reason for each step that isn't obvious. Don't mention the code tool or show code unless the student asks for code; show the mathematics.`;
+
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 const URL_RE = /https?:\/\/[^\s<>"')\]]+/g;
 
@@ -118,7 +130,7 @@ Graphs: you can draw graphs. When a graph would really help (functions, curves, 
 Rules for the JSON: "x" and "y" are [min, max] (leave out "y" to fit it automatically); up to 5 "functions" written in x using * for multiplication, ^ for powers and sin, cos, tan, sec, csc, cot, asin, acos, atan, sqrt, abs, exp, ln, log, pi, e; "slopefield" is dy/dx written in x and y; "points" are optional labeled points like intercepts or turning points. Only plain y = f(x) curves, no implicit equations. Keep explaining in words as usual; never mention the JSON.`;
 
 // estimated API prices (US$ per million tokens), used for the admin panel's "Spent" column
-const PRICES = { haiku: [0.1, 0.5], sonnet: [2, 10], opus: [2, 10] }; // the top level runs on Sonnet, so it costs what Sonnet costs
+const PRICES = { haiku: [0.1, 0.5], sonnet: [2, 10], opus: [2, 10], math: [2, 10] }; // the top level runs on Sonnet, so it costs what Sonnet costs
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
 function historyText(m) {
@@ -186,7 +198,9 @@ export default async function handler(req, res) {
     const mine = typeof user.instructions === "string" ? user.instructions.trim() : "";
     const base = (req.body?.mode === "tutor" ? TUTOR : SYSTEM) + GRAPH_RULE +
       (mine ? `\n\nThe student's custom instructions (follow them unless they conflict with the rules above):\n${mine}` : "");
-    const system = graph ? base + starText + conceptRule(knownLabels(graph)) : base;
+    const isMath = modelKey === "math";
+    const sys0 = isMath ? base + MATH : base;
+    const system = graph ? sys0 + starText + conceptRule(knownLabels(graph)) : sys0;
 
     // stream the answer from Claude so the student sees it being written
     const up = new AbortController();
@@ -212,32 +226,54 @@ export default async function handler(req, res) {
     };
 
     if (!stopped && !troll) {
-      let r;
-      try {
-        r = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "x-api-key": process.env.ANTHROPIC_API_KEY,
-            "anthropic-version": "2023-06-01",
-            "content-type": "application/json",
-          },
-          body: JSON.stringify({ model: MODEL_IDS[modelKey], max_tokens: 3000, system, messages, stream: true }),
-          signal: up.signal,
-        });
-      } catch (e) {
-        if (!stopped) throw e;
+      // Math thinks harder (and that thinking shares the answer's token room), and can run code to check itself
+      const body = { model: MODEL_IDS[modelKey], max_tokens: isMath ? 16000 : 3000, system, messages, stream: true };
+      if (isMath) {
+        body.output_config = { effort: "xhigh" };
+        body.tools = [{ type: "code_execution_20260521", name: "code_execution" }];
       }
-      if (r && !r.ok) {
-        let data = {};
-        try { data = await r.json(); } catch {}
-        console.error(data);
-        return res.status(500).json({ error: data?.error?.message || "The AI request failed" });
-      }
-      if (wantStream) {
+      const ask = () => fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "x-api-key": process.env.ANTHROPIC_API_KEY,
+          "anthropic-version": "2023-06-01",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(body),
+        signal: up.signal,
+      });
+      const head = () => {
+        if (!wantStream || res.headersSent) return;
         res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no" });
         send({ t: "start", chatId, title: chat.title, stars: starRefs.map(k => graph?.nodes[k]?.label).filter(Boolean) });
-      }
-      if (r) {
+      };
+      // a long calculation can pause part-way; each extra round picks up where the last one stopped
+      for (let round = 0; round < 5 && !stopped; round++) {
+        let r;
+        try {
+          r = await ask();
+          if (!r.ok && isMath && round === 0 && (body.tools || body.output_config) && r.status === 400) {
+            // if the extras aren't accepted, still answer as a careful math tutor without them
+            try { console.error("math extras refused", await r.json()); } catch {}
+            delete body.tools; delete body.output_config;
+            r = await ask();
+          }
+        } catch (e) {
+          if (!stopped) throw e;
+        }
+        if (r && !r.ok) {
+          let data = {};
+          try { data = await r.json(); } catch {}
+          console.error(data);
+          const error = data?.error?.message || "The AI request failed";
+          if (res.headersSent) throw new Error(error);
+          return res.status(500).json({ error });
+        }
+        head();
+        if (!r) break;
+        const blocks = [];
+        let roundOut = 0;
+        stopReason = null;
         const poll = setInterval(checkStop, 700);
         try {
           const reader = r.body.getReader(), dec = new TextDecoder();
@@ -253,9 +289,34 @@ export default async function handler(req, res) {
               if (!line) continue;
               let ev;
               try { ev = JSON.parse(line.slice(5)); } catch { continue; }
-              if (ev.type === "message_start") { const u = ev.message?.usage || {}; tokIn = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0); }
-              else if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") { raw += ev.delta.text; emit(); }
-              else if (ev.type === "message_delta") { if (ev.delta?.stop_reason) stopReason = ev.delta.stop_reason; if (ev.usage?.output_tokens) tokOut = ev.usage.output_tokens; }
+              if (ev.type === "message_start") {
+                const u = ev.message?.usage || {};
+                tokIn += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+                if (ev.message?.container?.id) body.container = ev.message.container.id;
+              }
+              else if (ev.type === "content_block_start") {
+                const cb = ev.content_block || {};
+                blocks[ev.index] = { ...cb };
+                if (cb.type === "server_tool_use") blocks[ev.index]._json = "";
+                if (cb.type === "text" && raw && !raw.endsWith("\n")) raw += "\n\n";
+              }
+              else if (ev.type === "content_block_delta") {
+                const cb = blocks[ev.index], d = ev.delta || {};
+                if (d.type === "text_delta") { raw += d.text; if (cb) cb.text = (cb.text || "") + d.text; emit(); }
+                else if (!cb) {}
+                else if (d.type === "thinking_delta") cb.thinking = (cb.thinking || "") + d.thinking;
+                else if (d.type === "signature_delta") cb.signature = d.signature;
+                else if (d.type === "input_json_delta") cb._json += d.partial_json || "";
+              }
+              else if (ev.type === "content_block_stop") {
+                const cb = blocks[ev.index];
+                if (cb && "_json" in cb) { try { cb.input = cb._json ? JSON.parse(cb._json) : (cb.input || {}); } catch { cb.input = cb.input || {}; } delete cb._json; }
+              }
+              else if (ev.type === "message_delta") {
+                if (ev.delta?.stop_reason) stopReason = ev.delta.stop_reason;
+                if (ev.delta?.container?.id) body.container = ev.delta.container.id;
+                if (ev.usage?.output_tokens) roundOut = ev.usage.output_tokens;
+              }
               else if (ev.type === "error") throw new Error(ev.error?.message || "The AI stream failed");
             }
           }
@@ -263,7 +324,10 @@ export default async function handler(req, res) {
           if (!stopped) throw e;
         } finally {
           clearInterval(poll);
+          tokOut += roundOut;
         }
+        if (stopReason !== "pause_turn") break;
+        body.messages = [...body.messages, { role: "assistant", content: blocks.filter(Boolean) }];
       }
     } else if (wantStream) {
       res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no" });
@@ -276,6 +340,10 @@ export default async function handler(req, res) {
     if (stopped) {
       reply = reply ? reply + "\n\n*(Stopped)*" : "*(Stopped before answering.)*";
       items = [];
+    } else if (stopReason === "refusal" && !reply) {
+      reply = "*(I can't help with that one.)*";
+    } else if (stopReason === "pause_turn") {
+      reply += "\n\n*(This one is taking a lot of working. Say \"continue\" and I'll keep going.)*";
     } else if (stopReason === "max_tokens") {
       reply += "\n\n*(I ran out of room here. Say \"continue\" and I'll pick up where I left off.)*";
     }
