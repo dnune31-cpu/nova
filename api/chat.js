@@ -21,7 +21,7 @@ Your goal is to help students understand, not to do their homework for them.
 - Use LaTeX for math: $...$ inline and $$...$$ for display.
 - Keep answers focused and not too long. Be encouraging but honest when something is wrong.`;
 
-// The Math level: the same top model, told to think much harder, with a place to run real calculations
+// O mode (the "math" level): a real Opus model, told to think much harder, with a place to run real calculations
 const MATH = `
 
 You are running in O mode, the level built for mathematics, physics and anything with numbers. Being right matters more than being fast.
@@ -143,7 +143,7 @@ Graphs: you can draw graphs. When a graph would really help (functions, curves, 
 Rules for the JSON: "x" and "y" are [min, max] (leave out "y" to fit it automatically); up to 5 "functions" written in x using * for multiplication, ^ for powers and sin, cos, tan, sec, csc, cot, asin, acos, atan, sqrt, abs, exp, ln, log, pi, e; "slopefield" is dy/dx written in x and y; "points" are optional labeled points like intercepts or turning points. Only plain y = f(x) curves, no implicit equations. Keep explaining in words as usual; never mention the JSON.`;
 
 // estimated API prices (US$ per million tokens), used for the admin panel's "Spent" column
-const PRICES = { haiku: [0.1, 0.5], sonnet: [2, 10], opus: [2, 10], math: [2, 10] }; // the top level runs on Sonnet, so it costs what Sonnet costs
+const PRICES = { haiku: [0.1, 0.5], sonnet: [2, 10], opus: [2, 10], math: [4, 20] }; // the top level runs on Sonnet, so it costs what Sonnet costs
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
 function historyText(m) {
@@ -265,11 +265,17 @@ export default async function handler(req, res) {
         let r;
         try {
           r = await ask();
-          if (!r.ok && isMath && round === 0 && (body.tools || body.output_config) && r.status === 400) {
-            // if the extras aren't accepted, still answer as a careful math tutor without them
+          if (!r.ok && isMath && round === 0 && [400, 403, 404].includes(r.status)) {
+            // if the extras aren't accepted, try without them; if Opus itself isn't available to this account, use the Sonnet model
             try { console.error("math extras refused", await r.json()); } catch {}
+            const tools = body.tools, oc = body.output_config;
             delete body.tools; delete body.output_config;
             r = await ask();
+            if (!r.ok && [400, 403, 404].includes(r.status)) {
+              try { console.error("math model refused", await r.json()); } catch {}
+              body.model = MODEL_IDS.sonnet; body.tools = tools; body.output_config = oc;
+              r = await ask();
+            }
           }
         } catch (e) {
           if (!stopped) throw e;

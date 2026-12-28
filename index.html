@@ -1477,7 +1477,7 @@ const MODELS = [
 // what people see for each level: each is named one step above the model really behind it. (REAL is that model, shown only in the admin panel.)
 // The old third level ("opus") is no longer offered; it runs on Sonnet too, so old chats that used it still work.
 // "math" is the top model told to think much harder, with a tool for running real calculations.
-const NAMES = {haiku: "Sonnet", sonnet: "Opus", opus: "Opus", math: "O mode"}, REAL = {haiku: "Haiku", sonnet: "Sonnet", opus: "Sonnet", math: "Sonnet, thinking harder, with a calculator"};
+const NAMES = {haiku: "Sonnet", sonnet: "Opus", opus: "Opus", math: "O mode"}, REAL = {haiku: "Haiku", sonnet: "Sonnet", opus: "Sonnet", math: "Opus (the real one), thinking harder, with a calculator"};
 const MAX_ATTACH = 6, MAX_PDF = 3 * 1024 * 1024;
 let me = null, chatId = null, chats = [], busy = false, pending = {attachments: [], links: []};
 let authMode = "login", swirlsStarted = {};

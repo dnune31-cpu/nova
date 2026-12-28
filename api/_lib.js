@@ -5,7 +5,7 @@ const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST
 
 export const ALL_MODELS = ["haiku", "sonnet", "opus", "math"];
 // Sonnet is the strongest model the site actually uses. The page calls Haiku "Sonnet" and Sonnet "Opus"; the old "opus" level runs on Sonnet too.
-export const MODEL_IDS = { haiku: "claude-haiku-5-5", sonnet: "claude-sonnet-5-5", opus: "claude-sonnet-5-5", math: "claude-sonnet-5-5" };
+export const MODEL_IDS = { haiku: "claude-haiku-5-5", sonnet: "claude-sonnet-5-5", opus: "claude-sonnet-5-5", math: "claude-opus-5-6" }; // O mode runs on a real Opus
 
 // Where the data lives. If Supabase is set up (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY in Vercel), the site uses it:
 // every command goes to the "kv" function made by supabase-setup.sql, which understands the same Redis-style commands
